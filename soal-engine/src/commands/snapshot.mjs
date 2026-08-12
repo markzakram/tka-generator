@@ -180,11 +180,21 @@ export async function snapshot({ pembahasanTim = null, out = WEB_DIR, split = fa
   );
   ditulis.push(["package.json", "dependensi fungsi generate"]);
 
+  // Ketiga baris framework/buildCommand/outputDirectory WAJIB ada.
+  // package.json di folder ini diperlukan agar Vercel memasang SDK untuk fungsi
+  // generate — tetapi keberadaannya membuat Vercel masuk ke mode build, lalu
+  // mencari hasil build di folder public/ yang tidak pernah ada di sini.
+  // Akibatnya index.html tidak ikut dipublikasikan dan seluruh situs jadi 404.
+  // Ketiga baris ini mematikan deteksi framework, menyatakan tidak ada langkah
+  // build, dan menunjuk folder ini sendiri sebagai hasil yang disajikan.
   fs.writeFileSync(
     path.join(out, "vercel.json"),
     JSON.stringify(
       {
         $schema: "https://openapi.vercel.sh/vercel.json",
+        framework: null,
+        buildCommand: "",
+        outputDirectory: ".",
         functions: { "api/generate.js": { maxDuration: 300 } },
         headers: [
           {

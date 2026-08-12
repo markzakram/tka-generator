@@ -296,6 +296,34 @@ Penilaian tersimpan di peramban tiap penilai lalu diunduh sebagai CSV. Ini bukan
 kekurangan: penilaian yang saling independen justru lebih layak dipakai sebagai
 bukti dalam adu pembahasan. CSV dari beberapa penilai tinggal digabung.
 
+### Jebakan Vercel yang wajib diketahui
+
+`web/package.json` diperlukan agar Vercel memasang SDK untuk fungsi generate.
+Tetapi keberadaan `package.json` membuat Vercel **masuk ke mode build**, lalu
+mencari hasil build di folder `public/` yang tidak pernah ada di sini. Akibatnya
+`index.html` tidak ikut dipublikasikan dan seluruh situs menjawab **404**.
+
+Karena itu `web/vercel.json` wajib memuat tiga baris ini — dan `snapshot` selalu
+menuliskannya:
+
+```json
+{ "framework": null, "buildCommand": "", "outputDirectory": "." }
+```
+
+Ketiganya mematikan deteksi framework, menyatakan tidak ada langkah build, dan
+menunjuk folder itu sendiri sebagai hasil yang disajikan.
+
+Ada juga `vercel.json` di **akar repo** sebagai jaring pengaman, isinya
+`outputDirectory: "soal-engine/web"`. Gunanya:
+
+| Setelan Root Directory di dasbor | Yang terjadi |
+|---|---|
+| Dibiarkan kosong | `vercel.json` akar dipakai → situs tetap tampil, tab Buat Soal jalan dengan mesin aturan; fungsi `/api/generate` tidak aktif |
+| Disetel ke `soal-engine/web` | `web/vercel.json` dipakai → situs tampil **dan** fungsi `/api/generate` aktif |
+
+Vercel hanya membaca `vercel.json` di dalam Root Directory yang aktif, jadi
+kedua berkas itu tidak pernah saling bertabrakan.
+
 ### 2. Deploy — dari folder web/, bukan dari GitHub
 
 ```bash
