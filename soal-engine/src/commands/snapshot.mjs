@@ -25,6 +25,7 @@ const WEB_DIR = path.join(ROOT, "web");
 const SRC = path.join(ROOT, "src");
 const PLACEHOLDER = "__SNAPSHOT_DATA__";
 const SIM_PLACEHOLDER = "/*__SIMILARITY__*/";
+const TPL_PLACEHOLDER = "/*__TEMPLATE__*/";
 
 /**
  * Tanam JSON ke dalam <script type="application/json">.
@@ -68,6 +69,33 @@ function bundleSimilarity() {
   );
 }
 
+/**
+ * Satukan mesin aturan menjadi satu blok skrip untuk peramban.
+ *
+ * Inilah yang membuat halaman hasil deploy bisa membuat soal tanpa API key
+ * sama sekali: seluruh famili, validator, dan perakitnya ikut dikirim, dan
+ * berkasnya sama persis dengan yang dipakai di mesin lokal.
+ */
+function bundleTemplate() {
+  const baca = (...p) => fs.readFileSync(path.join(SRC, ...p), "utf8");
+  const bagian = [
+    // validator.mjs memerlukan keduanya; di peramban tidak ada modul source.mjs.
+    `const LETTERS = ${JSON.stringify(LETTERS)};`,
+    `const TYPES = ${JSON.stringify(TYPES)};`,
+    baca("template", "format.mjs"),
+    baca("template", "rng.mjs"),
+    baca("template", "families", "matematika.mjs"),
+    baca("template", "families", "fisika.mjs"),
+    baca("template", "families", "index.mjs"),
+    baca("lib", "validator.mjs"),
+    baca("template", "engine.mjs"),
+  ];
+  return (
+    bagian.map((s) => stripImports(s).replace(/^export /gm, "")).join("\n") +
+    "\nwindow.TPL = { FAMILI, generateDariFamili, buatSoal, makeRng };\n"
+  );
+}
+
 /** Satukan prompt generate + panduan gaya jadi satu modul untuk fungsi Vercel. */
 function bundlePrompt() {
   const style = fs.readFileSync(path.join(SRC, "prompts", "style.mjs"), "utf8");
@@ -103,7 +131,10 @@ export async function snapshot({ pembahasanTim = null, out = WEB_DIR, split = fa
   const jsonBytes = Buffer.byteLength(JSON.stringify(payload));
   const ditulis = [];
 
-  let html = REVIEW_HTML.replace(SIM_PLACEHOLDER, () => bundleSimilarity());
+  let html = REVIEW_HTML.replace(SIM_PLACEHOLDER, () => bundleSimilarity()).replace(
+    TPL_PLACEHOLDER,
+    () => bundleTemplate(),
+  );
 
   if (split) {
     fs.mkdirSync(path.join(out, "data"), { recursive: true });

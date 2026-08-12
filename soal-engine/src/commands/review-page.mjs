@@ -116,8 +116,9 @@ a{color:var(--blue)}
 </main>
 <script id="snapshot-data" type="application/json">__SNAPSHOT_DATA__</script>
 <script>/*__SIMILARITY__*/</script>
+<script>/*__TEMPLATE__*/</script>
 <script>
-const S = { tab:'bandingkan', data:null, mode:'server', buta:false,
+const S = { tab:'bandingkan', data:null, mode:'server', buta:false, mesin:'template',
             f:{ subject:'', paket:'', cari:'', hanya:'' }, lokal:{} };
 const LS_KEY = 'penilaian-pembahasan-v1';
 const esc = (s) => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -341,6 +342,30 @@ function korpusHalaman(){
 
 function renderBuat(){
   const list=S.data.bandingkan;
+  const adaTpl=Boolean(window.TPL && window.TPL.FAMILI && window.TPL.FAMILI.length);
+
+  const pilihMesin='<label>Mesin<select id="bMesin">'
+    + (adaTpl?'<option value="template"'+(S.mesin!=='llm'?' selected':'')+'>Aturan — tanpa API, seketika</option>':'')
+    + '<option value="llm"'+(S.mesin==='llm'||!adaTpl?' selected':'')+'>Model bahasa — butuh API key</option>'
+    + '</select></label>';
+
+  if(adaTpl && S.mesin!=='llm'){
+    const opsiFam=window.TPL.FAMILI.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.subject)+' — '+esc(f.subMateri)+'</option>').join('');
+    return '<section class="card"><h3>Buat soal dari famili aturan</h3>'
+      + '<p class="metric">Soal disusun oleh aturan, bukan oleh model bahasa. Karena aturannya '
+      + 'yang menyusun soal sekaligus menghitung jawabannya, kuncinya benar menurut konstruksi — '
+      + 'tidak perlu diverifikasi ulang. Tidak ada panggilan API, tidak ada biaya, dan hasilnya '
+      + 'muncul seketika. Batasnya: hanya untuk soal yang bisa dirumuskan.</p>'
+      + '<div class="form" style="margin-top:.8rem">'
+      +   pilihMesin
+      +   '<label>Famili aturan<select id="bFamili">'+opsiFam+'</label>'
+      +   '<label>Jumlah<select id="bJumlah"><option>1</option><option>2</option><option>3</option><option>5</option></select></label>'
+      +   '<button class="primary" id="bGo">Buat soal</button>'
+      + '</div>'
+      + '<div class="status" id="bStatus"></div>'
+      + '</section><div id="bHasil"></div>';
+  }
+
   if(!list.length) return '<div class="empty">Belum ada soal yang punya kisi-kisi. Jalankan tahap solve dulu.</div>';
 
   const opsiSlot=list.map(q=>'<option value="'+esc(q.id)+'">'+esc(q.subject)+' · soal '+q.nomor+
@@ -349,14 +374,56 @@ function renderBuat(){
   return '<section class="card"><h3>Buat soal baru dari kisi-kisi</h3>'
     + '<p class="metric">Pilih satu soal acuan. Soal baru akan mengukur kompetensi yang sama '
     + 'dengan konteks, angka, dan opsi yang seluruhnya berbeda, lalu langsung diperiksa '
-    + 'terhadap '+(list.length+S.data.paket.length)+' soal yang sudah ada di halaman ini.</p>'
+    + 'terhadap '+(list.length+S.data.paket.length)+' soal yang sudah ada di halaman ini. '
+    + 'Jalur ini memanggil model bahasa, jadi butuh ANTHROPIC_API_KEY di Vercel dan makan waktu satu sampai tiga menit.</p>'
     + '<div class="form" style="margin-top:.8rem">'
+    +   pilihMesin
     +   '<label>Soal acuan<select id="bSlot">'+opsiSlot+'</select></label>'
     +   '<label>Jumlah<select id="bJumlah"><option>1</option><option>2</option><option>3</option></select></label>'
     +   '<button class="primary" id="bGo">Buat soal</button>'
     + '</div>'
     + '<div class="status" id="bStatus"></div>'
     + '</section><div id="bHasil"></div>';
+}
+
+/* Mesin aturan berjalan penuh di peramban: tidak ada permintaan jaringan sama sekali. */
+function jalankanBuatTemplate(){
+  const famId=document.getElementById('bFamili').value;
+  const jumlah=Number(document.getElementById('bJumlah').value)||1;
+  const st=document.getElementById('bStatus');
+  const fam=window.TPL.FAMILI.find(f=>f.id===famId);
+  if(!fam) return;
+
+  const t0=performance.now();
+  const korpus=korpusHalaman();
+  const {hasil, ditolak}=window.TPL.generateDariFamili(fam, jumlah, {
+    seed:'web-'+Date.now(), korpus, thresholds:window.SIM.DEFAULT_THRESHOLDS });
+  const ms=Math.round(performance.now()-t0);
+
+  hasilTerakhir=hasil.map(h=>({soal:h.soal, opsi:h.opsi, kunci:h.kunci, konteks:h.konteks,
+    pembahasan:h.pembahasan, verifikasi:h.verifikasi}));
+
+  document.getElementById('bHasil').innerHTML = hasil.map((h,i)=>
+    kartuHasil(hasilTerakhir[i], {ok:true, reasons:[], worst:h.kemiripanTertinggi?
+      {against:h.kemiripanTertinggi.terhadap, metrics:{tfidfCosine:h.kemiripanTertinggi.cosine}}:null}, i)
+  ).join('');
+
+  st.className='status ok';
+  st.textContent=hasil.length+' soal dibuat dalam '+ms+' ms tanpa panggilan API. '
+    +(ditolak.length?ditolak.length+' percobaan ditolak penyaring duplikasi. ':'')
+    +'Kunci jawaban dihitung oleh aturan yang menyusun soalnya.';
+
+  pasangTombolSalin(famId);
+}
+
+function pasangTombolSalin(slotId){
+  document.querySelectorAll('[data-salin]').forEach(b=>{
+    b.onclick=()=>{
+      const v=hasilTerakhir[Number(b.dataset.salin)];
+      navigator.clipboard.writeText(JSON.stringify({varian:[{...v,slot:slotId,paket:1}]},null,2))
+        .then(()=>{b.textContent='tersalin';setTimeout(()=>b.textContent='Salin JSON',1200);});
+    };
+  });
 }
 
 function kartuHasil(v, cek, idx){
@@ -438,14 +505,7 @@ async function jalankanBuat(){
       +'Token keluar '+(data.pemakaian?data.pemakaian.keluar.toLocaleString('id-ID'):'?')+'.';
     document.getElementById('bHasil').innerHTML=kartu;
 
-    document.querySelectorAll('[data-salin]').forEach(b=>{
-      b.onclick=()=>{
-        const v=hasilTerakhir[Number(b.dataset.salin)];
-        const payload={varian:[{...v,slot:slotId,paket:1}]};
-        navigator.clipboard.writeText(JSON.stringify(payload,null,2))
-          .then(()=>{b.textContent='tersalin';setTimeout(()=>b.textContent='Salin JSON',1200);});
-      };
-    });
+    pasangTombolSalin(slotId);
   }catch(e){
     st.className='status err';
     st.textContent='Gagal menghubungi /api/generate: '+e.message;
@@ -599,8 +659,13 @@ function wire(){
   });
   const unduh=document.getElementById('unduhCsv');
   if(unduh) unduh.onclick=unduhCsv;
+  const mesin=document.getElementById('bMesin');
+  if(mesin) mesin.onchange=()=>{S.mesin=mesin.value;render();};
   const go=document.getElementById('bGo');
-  if(go) go.onclick=jalankanBuat;
+  if(go) go.onclick=()=>{
+    const pakaiTpl = S.mesin!=='llm' && window.TPL && window.TPL.FAMILI && window.TPL.FAMILI.length;
+    return pakaiTpl ? jalankanBuatTemplate() : jalankanBuat();
+  };
 }
 
 document.querySelectorAll('nav button').forEach(b=>{

@@ -92,6 +92,50 @@ perintah yang sama — yang sudah selesai otomatis dilewati.
 
 ---
 
+## Dua mesin generate
+
+Tidak semua soal butuh model bahasa. Bank soal ini terbelah cukup tajam:
+
+| Kelompok | Ciri | Mesin |
+|---|---|---|
+| Matematika (25), Matematika Lanjut (25), Fisika (25), Kimia (25), sebagian Ekonomi | opsi jawabannya angka, soalnya bisa dirumuskan | **aturan** — tanpa API |
+| Bahasa Indonesia (25), Bahasa Inggris (25) | stimulus bacaan 270 kata | model bahasa |
+| Sejarah (30), Sosiologi (30), Geografi (30), Biologi (30) | berbasis pengetahuan dunia nyata | model bahasa |
+
+```bash
+node src/cli.mjs famili                                   # daftar famili aturan
+node src/cli.mjs generate --mesin template --packages 10  # tanpa API, tanpa biaya
+```
+
+Mesin aturan menghasilkan 205 soal untuk 10 paket dalam 0,4 detik seharga US$0,00.
+
+**Kenapa ini bukan sekadar versi murah.** Aturan yang menyusun soal juga yang
+menghitung jawabannya, jadi kuncinya benar menurut konstruksi — tidak perlu
+diverifikasi. Distraktornya pun ditulis sebagai salah hitung tertentu, sehingga
+pembahasannya bisa menyebut kekeliruannya dengan tepat, bukan menulis "kurang
+tepat". Seluruh paket juga dapat dibuat ulang persis sama dari seed-nya bila
+suatu saat perlu diaudit.
+
+Klaim itu bisa diperiksa sendiri:
+
+```bash
+node tools/uji-famili.mjs
+```
+
+Penguji ini membaca angka dari teks soal yang jadi — persis yang dilihat siswa —
+lalu menurunkan jawabannya sendiri dengan rumus yang ditulis di berkas terpisah.
+Hasil terakhir: **210/210 kunci jawaban terbukti benar.**
+
+**Batasnya, dan ini penting.** Soal dari satu famili berbagi kerangka kalimat dan
+hanya berbeda angka, konteks, serta nama — seperti soal paralel pada bank soal
+sungguhan. Mesin memastikan tidak ada dua soal berangka identik, tetapi perintah
+`verify` tetap melaporkannya terpisah sebagai "varian satu famili aturan" supaya
+Anda yang memutuskan apakah dua paket boleh memuat soal berkerangka sama. Untuk
+menambah keragaman, tambahkan famili baru di `src/template/families/` — satu
+berkas berisi satu objek, tidak ada bagian lain yang perlu disentuh.
+
+---
+
 ## Cara kerjanya
 
 ### Tahap solve

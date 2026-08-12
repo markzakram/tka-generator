@@ -39,6 +39,7 @@ PERINTAH
   status                 Tampilkan ringkasan data sumber dan kemajuan pekerjaan
   solve                  Buat kunci jawaban + pembahasan + kisi-kisi untuk soal asli
   generate               Susun paket soal baru berdasarkan kisi-kisi hasil solve
+  famili                 Daftar famili aturan yang bisa dipakai tanpa API
   import                 Masukkan hasil dari jalur manual (folder data/manual/inbox)
   verify                 Periksa duplikasi menyeluruh, validasi butir, dan mutu paket
   export                 Tulis berkas siap pakai (csv, json, html, xlsx)
@@ -47,6 +48,11 @@ PERINTAH
   biaya                  Perkirakan biaya sebelum menjalankan pekerjaan penuh
 
 OPSI UMUM
+  --mesin <template|llm> Pilih mesin generate. "template" memakai famili aturan:
+                         tanpa API, tanpa biaya, dan kuncinya terbukti benar.
+                         "llm" (bawaan) memakai model bahasa.
+  --per-paket <n>        (mesin template) Jumlah soal per paket
+  --seed <teks>          (mesin template) Seed agar hasilnya dapat diulang persis
   --manual               Hasilkan berkas prompt untuk ditempel ke Claude.ai
                          (dipakai otomatis bila ANTHROPIC_API_KEY belum diisi)
   --subject <teks>       Batasi ke mata pelajaran tertentu, mis. --subject Fisika
@@ -181,7 +187,24 @@ async function main() {
         break;
       }
 
+      case "famili": {
+        const { daftarFamili } = await import("./commands/generate-template.mjs");
+        daftarFamili();
+        break;
+      }
+
       case "generate": {
+        if (flags.mesin === "template") {
+          const { generateTemplate } = await import("./commands/generate-template.mjs");
+          await generateTemplate({
+            packages: num(flags.packages, config.packages),
+            perPaket: num(flags["per-paket"]),
+            subject: typeof flags.subject === "string" ? flags.subject : null,
+            seed: typeof flags.seed === "string" ? flags.seed : undefined,
+            force: Boolean(flags.force),
+          });
+          break;
+        }
         const { generate } = await import("./commands/generate.mjs");
         await generate({
           manual: Boolean(flags.manual),

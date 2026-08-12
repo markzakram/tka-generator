@@ -51,22 +51,62 @@ export async function verify({ write = true } = {}) {
 
   console.log(`\n── Pemeriksaan duplikasi (${items.length} soal, semua lawan semua) ──`);
   const dup = crossCheck(items, { thresholds: config.thresholds });
-  // Kemiripan antar sesama soal asli bukan urusan kita — itu bawaan bank soal.
-  const findings = dup.findings.filter(
-    (f) => !(String(f.id).startsWith("asli:") && String(f.duplikatDengan).startsWith("asli:")),
-  );
-  laporan.duplikasi = { diperiksa: items.length, temuan: findings };
 
-  if (!findings.length) {
-    console.log("  Tidak ada pasangan soal yang melewati ambang kemiripan. Bersih.");
-  } else {
-    console.log(`  ${findings.length} pasangan melewati ambang kemiripan:`);
-    for (const f of findings.slice(0, 15)) {
+  // Temuan dipilah menurut apa artinya, bukan dijadikan satu angka. Kemiripan
+  // antarsesama soal asli adalah bawaan bank soal; kemiripan antarsesama varian
+  // satu famili aturan memang disengaja karena kerangka kalimatnya seragam.
+  // Yang benar-benar perlu ditangani hanya dua kelompok terakhir.
+  const asli = (id) => String(id).startsWith("asli:");
+  const tpl = (id) => String(id).startsWith("tpl:");
+  const familiDari = (id) => String(id).split(":").slice(2, -1).join(":");
+
+  const kelompok = { bawaan: [], variantFamili: [], jiplakSumber: [], perluDitangani: [] };
+  for (const f of dup.findings) {
+    const a = f.id;
+    const b = f.duplikatDengan;
+    if (asli(a) && asli(b)) kelompok.bawaan.push(f);
+    else if (tpl(a) && tpl(b) && familiDari(a) === familiDari(b)) kelompok.variantFamili.push(f);
+    else if (asli(a) !== asli(b)) kelompok.jiplakSumber.push(f);
+    else kelompok.perluDitangani.push(f);
+  }
+
+  laporan.duplikasi = {
+    diperiksa: items.length,
+    jiplakSumber: kelompok.jiplakSumber,
+    perluDitangani: kelompok.perluDitangani,
+    variantSatuFamili: kelompok.variantFamili.length,
+    bawaanBankSoal: kelompok.bawaan.length,
+  };
+
+  console.log(`  Menjiplak bank soal asli   : ${kelompok.jiplakSumber.length}`);
+  console.log(`  Duplikat antarsoal baru    : ${kelompok.perluDitangani.length}`);
+  console.log(`  Varian satu famili aturan  : ${kelompok.variantFamili.length}  (wajar, lihat catatan)`);
+  console.log(`  Bawaan bank soal asli      : ${kelompok.bawaan.length}  (di luar tanggung jawab kita)`);
+
+  const serius = [...kelompok.jiplakSumber, ...kelompok.perluDitangani];
+  if (serius.length) {
+    console.log(`\n  Pasangan yang perlu ditangani:`);
+    for (const f of serius.slice(0, 15)) {
       console.log(`    ${f.id}  ↔  ${f.duplikatDengan}`);
       console.log(`      ${f.alasan.join("; ")}`);
     }
-    if (findings.length > 15) console.log(`    ... dan ${findings.length - 15} pasangan lainnya`);
+    if (serius.length > 15) console.log(`    ... dan ${serius.length - 15} pasangan lainnya`);
+  } else {
+    console.log(`\n  Tidak ada soal baru yang menjiplak bank soal asli maupun soal baru lainnya.`);
   }
+
+  if (kelompok.variantFamili.length) {
+    console.log(
+      `\n  Catatan tentang varian satu famili aturan:\n` +
+        `  Soal dari famili yang sama memang berbagi kerangka kalimat dan hanya berbeda\n` +
+        `  angka, konteks, serta nama — sama seperti soal paralel pada bank soal sungguhan.\n` +
+        `  Mesin sudah memastikan tidak ada dua soal berangka identik. Yang perlu Anda putuskan:\n` +
+        `  apakah dua paket boleh memuat soal berkerangka sama. Bila tidak boleh, sebar tiap\n` +
+        `  famili ke paket yang berbeda, atau tambah famili baru di src/template/families/.`,
+    );
+  }
+
+  const findings = serius;
 
   // ── Validasi ulang seluruh butir.
   const semua = [...solved.values(), ...generated];

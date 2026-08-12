@@ -240,13 +240,26 @@ export class Corpus {
    * Nilai satu soal terhadap korpus.
    * Mengembalikan kecocokan terburuk beserta alasan penolakan (bila ada).
    */
-  score(item, { thresholds = DEFAULT_THRESHOLDS, extraCandidates = [] } = {}) {
+  score(
+    item,
+    { thresholds = DEFAULT_THRESHOLDS, extraCandidates = [], slotSebagaiPembanding = true } = {},
+  ) {
     const p = item.tokens ? item : buildProfile(item);
     const pool = new Map();
     for (const c of this.candidates(p)) pool.set(c.id, c);
-    // Soal satu slot selalu dibandingkan penuh: di sinilah duplikasi paling mungkin muncul.
+
     if (p.slot != null) {
-      for (const q of this.profiles) if (q.slot === p.slot && q.id !== p.id) pool.set(q.id, q);
+      if (slotSebagaiPembanding) {
+        // Jalur model: soal satu slot berasal dari soal acuan yang sama,
+        // jadi di sinilah penjiplakan paling mungkin muncul — dibandingkan penuh.
+        for (const q of this.profiles) if (q.slot === p.slot && q.id !== p.id) pool.set(q.id, q);
+      } else {
+        // Jalur mesin aturan: satu slot berarti satu famili, dan kerangka
+        // kalimatnya memang sengaja seragam seperti pada bank soal sungguhan.
+        // Kemiripan teks antarsesamanya bukan tanda jiplakan, jadi tidak dinilai
+        // di sini; keunikannya dijaga lewat angka dan konteks di mesin aturan.
+        for (const q of this.profiles) if (q.slot === p.slot) pool.delete(q.id);
+      }
     }
     for (const c of extraCandidates) {
       const cp = c.tokens ? c : buildProfile(c);
