@@ -1,0 +1,14 @@
+node_modules/
+.env
+
+# Hasil kerja & keluaran — bisa dibangun ulang dari sumber, dan berisi
+# pembahasan yang belum ditinjau tim akademik.
+data/manual/solve/
+data/manual/generate/
+data/manual/inbox/
+out/
+
+# Hasil solve & generate sengaja TIDAK diabaikan: inilah aset yang mahal
+# dihasilkan dan yang membuat pekerjaan bisa disambung di mesin lain.
+!data/solved/
+!data/packages/

@@ -1,0 +1,31 @@
+node_modules/
+
+# ── Kredensial & sesi peramban ────────────────────────────────────────────
+# 260 MB profil Chrome berisi cookie, Local State, dan log login Pahamify.
+# Ini kredensial akun, bukan data kerja. Jangan pernah masuk repo.
+session/
+*.env
+.env
+.env.*
+!.env.example
+
+# ── Bank soal Pahamify ────────────────────────────────────────────────────
+# Naskah soal, kunci jawaban, dan pembahasan adalah aset komersial perusahaan.
+# Semuanya diabaikan agar repo aman dibuka, bahkan bila status repo salah setel.
+working/
+output/
+outputs/
+tmp/
+soal-engine/data/
+soal-engine/out/
+soal-engine/web/data/
+
+# Tetap sertakan contoh berformat kosong bila suatu saat dibuat,
+# supaya orang lain tahu bentuk datanya tanpa melihat isi soalnya.
+!soal-engine/web/data/.gitkeep
+
+# ── Lain-lain ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+.vercel/

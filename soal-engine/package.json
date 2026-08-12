@@ -1,0 +1,24 @@
+{
+  "name": "soal-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mesin generate kunci jawaban, pembahasan, dan regenerate paket tryout dari data soal Pahamify TKA SMA",
+  "bin": {
+    "soal": "./src/cli.mjs"
+  },
+  "scripts": {
+    "solve": "node src/cli.mjs solve",
+    "generate": "node src/cli.mjs generate",
+    "verify": "node src/cli.mjs verify",
+    "export": "node src/cli.mjs export",
+    "review": "node src/cli.mjs review"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.116.0",
+    "exceljs": "^4.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

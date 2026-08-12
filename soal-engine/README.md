@@ -1,0 +1,340 @@
+# soal-engine
+
+Mesin untuk mengisi kunci jawaban dan pembahasan pada 300 soal hasil scrape
+**Tryout TKA SMA PREMIS 2026 #01**, lalu menyusun ulang sampai 10 paket soal baru
+yang setara tetapi tidak menjiplak bank soal aslinya.
+
+Dibangun untuk tiga pertanyaan yang berbeda:
+
+1. Kunci jawaban dan pembahasannya belum ada — buatkan.
+2. Apakah pembahasan buatan AI benar-benar lebih baik daripada buatan tim akademik — ukur.
+3. Bisakah 300 soal ini menjadi 10 paket tanpa jatuh jadi duplikat — buktikan.
+
+---
+
+## Mulai cepat
+
+```bash
+cd soal-engine
+npm install
+cp .env.example .env      # isi ANTHROPIC_API_KEY bila ada; tanpa itu jalur manual dipakai
+node src/cli.mjs status
+```
+
+Cek dulu perkiraan biayanya sebelum jalan penuh:
+
+```bash
+node src/cli.mjs biaya
+```
+
+### Dengan API key (otomatis)
+
+```bash
+node src/cli.mjs solve                       # 300 soal → kunci + pembahasan + kisi-kisi
+node src/cli.mjs generate --packages 10      # 300 kisi-kisi × 10 → 3.000 soal baru
+node src/cli.mjs verify                      # pemeriksaan duplikasi & mutu menyeluruh
+node src/cli.mjs export                      # xlsx / csv / json / html siap pakai
+node src/cli.mjs review                      # peninjau web di http://localhost:5173
+```
+
+Coba skala kecil dulu untuk mengukur mutu dan biaya nyata:
+
+```bash
+node src/cli.mjs solve --limit 10
+node src/cli.mjs generate --slots 5 --packages 2
+```
+
+### Tanpa API key (jalur manual)
+
+Jalur manual memakai **prompt yang sama persis** dengan jalur API, jadi hasilnya
+setara — yang berbeda hanya cara menjalankannya.
+
+```bash
+node src/cli.mjs solve --manual      # menulis berkas prompt ke data/manual/solve/
+```
+
+1. Buka satu berkas `.md`, salin seluruh isinya.
+2. Tempel ke Claude.ai (pilih model Opus), kirim.
+   Bila berkas memuat daftar tautan gambar di bagian bawah, unduh gambarnya dan
+   lampirkan ke percakapan sebelum mengirim.
+3. Salin balasan Claude ke berkas baru mana pun di `data/manual/inbox/`.
+   Menyalin seluruh balasan apa adanya sudah cukup — blok JSON-nya dicari sendiri.
+4. `node src/cli.mjs import`
+
+Nama berkas di inbox bebas: pencocokan memakai field `id` (tahap solve) atau
+`slot` + `paket` (tahap generate), bukan nama berkas.
+
+**Soal skala.** Tahap solve = 60 kali salin-tempel; itu wajar dikerjakan beberapa
+sesi. Tahap generate 10 paket penuh = sekitar 600 kali salin-tempel, yang tidak
+realistis dikerjakan tangan. Untuk jalur manual, kerjakan solve lebih dulu
+(hasilnya sudah bernilai sendiri), lalu 1–2 paket sebagai pilot.
+
+---
+
+## Perintah
+
+| Perintah | Kegunaan |
+|---|---|
+| `status` | Ringkasan data sumber dan kemajuan pekerjaan |
+| `biaya` | Perkiraan biaya sebelum menjalankan pekerjaan penuh |
+| `solve` | Kunci jawaban + pembahasan + kisi-kisi untuk soal asli |
+| `generate` | Susun paket soal baru dari kisi-kisi hasil solve |
+| `import` | Masukkan hasil jalur manual dari `data/manual/inbox/` |
+| `verify` | Duplikasi menyeluruh, validasi butir, mutu tiap paket |
+| `export` | Tulis `.xlsx`, `.csv`, `.json`, `.html` ke `out/` |
+| `review` | Peninjau web lokal untuk mengadu pembahasan |
+
+Opsi yang sering dipakai: `--manual`, `--subject Fisika`, `--limit 10`,
+`--slots 25`, `--packages 2`, `--force`. Lihat `node src/cli.mjs help`.
+
+Semua perintah **bisa disambung**. Kalau proses putus di tengah, jalankan lagi
+perintah yang sama — yang sudah selesai otomatis dilewati.
+
+---
+
+## Cara kerjanya
+
+### Tahap solve
+
+Satu panggilan menghasilkan tiga hal sekaligus untuk tiap soal:
+
+- **Kunci jawaban**, beserta tingkat keyakinan. Bila model ragu, keraguan itu
+  dicatat apa adanya, bukan disembunyikan di balik jawaban yang terdengar yakin.
+  Perintah `solve` menutup dengan daftar soal yang sebaiknya dicek guru mapel.
+- **Pembahasan** bergaya guru menjelaskan ke satu murid: langkah berpikirnya
+  ditunjukkan, bukan cuma hasilnya, dan tiap opsi salah dijelaskan kesalahan
+  berpikir spesifiknya. Panduan gayanya ada di `src/prompts/style.mjs` — satu
+  berkas yang bisa direvisi tim akademik tanpa menyentuh kode lain.
+- **Kisi-kisi**: materi, sub-materi, kompetensi (kalimat operasional), level
+  kognitif, kesulitan, tipe stimulus, dan konteks.
+
+41 soal bergambar ikut dipecahkan otomatis: gambarnya dikirim ke model sebagai
+lampiran, bukan ditandai "perlu cek manual".
+
+### Tahap generate
+
+Kisi-kisi tahap solve menjadi spesifikasi soal baru. Soal aslinya ikut dikirim,
+tetapi **hanya sebagai acuan format** — dengan larangan tegas menirukan isinya.
+Satu panggilan menulis beberapa varian paket sekaligus agar model melihat varian
+saudaranya dan tidak mengulang konteks yang sama. Konteks yang sudah terpakai di
+paket sebelumnya dikirim sebagai daftar larangan.
+
+### Mesin anti-duplikasi
+
+Satu ukuran kemiripan mudah dikelabui: parafrase lolos dari pencocokan kata,
+sedangkan soal matematika yang cuma berganti nama tokoh lolos dari pencocokan
+makna. Karena itu tiap soal dinilai lewat lima sudut sekaligus, dan **cukup satu
+sudut melewati ambang untuk menolak soal**:
+
+| Sudut | Menangkap |
+|---|---|
+| Jaccard 3-gram kata | penyalinan kalimat |
+| TF-IDF cosine | kesamaan topik meski kata-katanya diganti |
+| Shingle karakter (MinHash + LSH) | parafrase ringan |
+| Irisan opsi jawaban | distraktor yang didaur ulang |
+| Sidik jari numerik + entitas | soal hitungan yang cuma berganti nama orang |
+
+Pembandingnya adalah 300 soal asli **dan** seluruh soal yang sudah dihasilkan,
+jadi soal paket ke-8 tetap diadu dengan paket 1–7. Soal yang ditolak dibuat ulang
+dengan alasan penolakan dikirim balik ke model, sampai `SOAL_MAX_REGEN` kali.
+
+Ini bukan klaim di atas kertas. Uji nyata di repo ini: sebuah parafrase halus dari
+soal Bahasa Indonesia asli ditolak dengan alasan *"kemiripan topik 90%; kemiripan
+huruf 57%; memakai nama/tempat yang sama (67%)"*, sementara soal baru bertopik
+abrasi pesisir Demak untuk kompetensi yang sama diterima.
+
+Ambangnya bisa disetel lewat `.env` bila terlalu ketat atau terlalu longgar.
+
+### Validator
+
+Tiga lapis, dengan dua tingkat keparahan — **galat** (soal dibuang dan dibuat
+ulang) dan **catatan** (perlu ditengok manusia, tetapi soal tetap dipakai):
+
+- **Struktural** — bentuk kunci cocok dengan tipe soal, tidak ada opsi kembar,
+  MULTIPLE_ANSWER tidak menjadikan semua opsi benar.
+- **Pedagogis** — opsi kunci yang jauh lebih panjang daripada distraktornya
+  (membocorkan jawaban), pola "semua benar", soal yang merujuk gambar yang tidak
+  disertakan, semua sub-pernyataan berkunci sama.
+- **Keterbacaan** — panjang pembahasan, panjang kalimat rata-rata, frasa yang
+  meremehkan pembaca ("sudah jelas", "tinggal", "mudah saja"), bahasa meta
+  ("sebagai AI", "semoga membantu"), dan apakah tiap distraktor benar-benar
+  dijelaskan.
+
+Tingkat paket diperiksa terpisah: sebaran kunci A–E dan pengulangan konteks.
+
+---
+
+## Peninjau web
+
+```bash
+node src/cli.mjs review
+```
+
+- **Bandingkan** — tempel pembahasan versi tim di samping pembahasan AI pada soal
+  yang sama, lalu tandai mana yang lebih baik. Inilah yang mengubah "katanya AI
+  lebih bagus" menjadi angka yang bisa dilaporkan.
+- **Paket** — telusuri soal hasil regenerate berdampingan dengan soal acuannya,
+  lengkap dengan skor kemiripan tertingginya.
+- **Ringkasan** — rekap hasil adu, kondisi per mata pelajaran, dan laporan
+  verifikasi terakhir. Rekapnya bisa diunduh sebagai CSV.
+
+### Mode buta
+
+Kalau pembahasan versi tim sudah ada dalam bentuk berkas, muat sekalian supaya
+kedua pembahasan tampil berdampingan tanpa label:
+
+```bash
+node src/cli.mjs review --pembahasan-tim pembahasan-tim.csv
+```
+
+Berkasnya cukup punya kolom `id` dan `pembahasan` (JSON juga bisa: array objek
+atau peta `{"<id>": "<pembahasan>"}`). Setelah dimuat, muncul centang **Mode
+buta**: panel kiri-kanan diacak per soal dan hanya diberi label "Versi A" dan
+"Versi B", jadi penilai tidak tahu mana yang buatan AI sampai ia memilih. Urutan
+acaknya tetap sama setiap halaman dibuka, tetapi tidak bisa ditebak.
+
+Ini yang membuat hasil adu layak dibawa ke rapat: tanpa mode buta, penilai tahu
+mana yang buatan AI, dan penilaiannya sulit dipertahankan kalau dipertanyakan.
+
+---
+
+## Membagikan ke tim lewat GitHub + Vercel
+
+Yang bisa dideploy adalah **peninjaunya**, bukan mesin pemroduksinya.
+
+| Bagian | Vercel? | Alasan |
+|---|---|---|
+| Peninjau web (Bandingkan / Paket / Ringkasan) | Ya | Situs statis biasa |
+| `solve`, `generate` | Tidak | Satu panggilan Opus 5 bisa memakan menit; 300–3.000 panggilan berarti berjam-jam. Fungsi serverless dibatasi puluhan detik sampai beberapa menit, dan sistem berkasnya tidak menyimpan apa pun antarpermintaan — hasil `.jsonl` yang bisa disambung itu justru akan hilang |
+| `import`, `verify`, `export` | Tidak perlu | Semuanya kerja lokal atas berkas di mesin Anda |
+
+Jadi alurnya: **produksi di mesin sendiri, hasilnya dibekukan lalu dibagikan.**
+
+### 1. Bekukan jadi berkas mandiri
+
+```bash
+node src/cli.mjs snapshot --pembahasan-tim pembahasan-tim.csv
+```
+
+Menulis `web/index.html` — **satu berkas yang sudah memuat datanya di dalam**,
+plus `vercel.json` dan `robots.txt`. Halamannya berkas yang sama persis dengan
+yang dipakai server lokal; modenya terdeteksi saat dimuat, sehingga versi web
+tidak mungkin berbeda isinya dari versi lokal.
+
+Datanya ditanam, bukan dipisah, karena berkas terpisah menimbulkan dua kegagalan
+yang sama-sama tampil sebagai halaman kosong: Root Directory salah setel di
+Vercel, dan `data/snapshot.json` yang tertahan `.gitignore` sehingga tak ikut
+ter-push. Satu berkas menghapus keduanya, dan bisa dibuka langsung lewat
+`file://` tanpa server — praktis untuk dikirim ke satu-dua penilai.
+
+Untuk data yang sangat besar, `--split` mengembalikan bentuk terpisah
+(`index.html` + `data/snapshot.json`).
+
+Penilaian tersimpan di peramban tiap penilai lalu diunduh sebagai CSV. Ini bukan
+kekurangan: penilaian yang saling independen justru lebih layak dipakai sebagai
+bukti dalam adu pembahasan. CSV dari beberapa penilai tinggal digabung.
+
+### 2. Deploy — cara tercepat, tanpa GitHub
+
+```bash
+npm i -g vercel
+cd web
+vercel deploy --prod
+```
+
+Karena satu berkas dan tanpa build, ini cara paling sedikit yang bisa salah.
+Tidak ada Root Directory yang perlu disetel, tidak ada `.gitignore` yang ikut
+campur, dan naskah soal tidak pernah menyentuh GitHub.
+
+**Nyalakan Deployment Protection di Vercel** (Settings → Deployment Protection)
+sebelum membagikan tautannya. Tanpa itu, siapa pun yang menebak URL-nya bisa
+membaca seluruh bank soal beserta kuncinya. `robots.txt` dan header
+`X-Robots-Tag: noindex` sudah disertakan, tetapi itu hanya menahan mesin
+pencari — bukan pengaman akses.
+
+### 3. Kalau tetap ingin lewat GitHub
+
+Gunakan **repositori baru yang privat**, jangan menumpang repo proyek lain.
+Isi snapshot adalah naskah soal, kunci jawaban, dan pembahasan — aset komersial
+Pahamify.
+
+```bash
+git remote -v                # pastikan menunjuk repo yang benar sebelum apa pun
+git status --short           # pastikan tak ada session/, .env, atau berkas soal
+```
+
+`.gitignore` di akar repo sudah menahan yang tidak boleh ikut: profil Chrome
+260 MB berisi cookie dan status login (`session/`), berkas `.env`, serta seluruh
+bank soal (`working/`, `output/`, `outputs/`, `tmp/`, `soal-engine/data/`,
+`soal-engine/out/`).
+
+Di Vercel, **setel Root Directory ke `soal-engine/web`** — tanpa itu Vercel
+melayani akar repo yang tidak punya `index.html`, dan hasilnya 404.
+
+Karena `web/index.html` kini memuat naskah soal di dalamnya, berkas itu ikut
+ter-push. Lakukan hanya bila repo-nya privat dan akan tetap privat. Bila tidak,
+pakai cara nomor 2.
+
+### 4. Memperbarui
+
+Setiap kali ada hasil solve atau generate baru:
+
+```bash
+node src/cli.mjs snapshot --pembahasan-tim pembahasan-tim.csv
+cd web && vercel deploy --prod
+```
+
+---
+
+## Keluaran
+
+Semuanya ditulis ke `out/`:
+
+| Berkas | Isi |
+|---|---|
+| `kunci-pembahasan-soal-asli.{xlsx,csv,json,html}` | 300 soal asli + kunci + pembahasan + kisi-kisi |
+| `paket-01.{xlsx,csv,json,html}` … `paket-10.*` | Paket hasil regenerate |
+| `laporan-verifikasi.json` | Hasil `verify` selengkapnya |
+
+`.xlsx` dipecah satu sheet per mata pelajaran. `.html` siap dibaca dan dicetak
+untuk guru yang tidak ingin membuka Excel. `.csv` selalu ditulis, sehingga
+`export` tetap berguna walau `exceljs` belum terpasang.
+
+---
+
+## Susunan berkas
+
+```
+src/
+  cli.mjs                 titik masuk semua perintah
+  config.mjs              konfigurasi + pembacaan .env
+  lib/
+    source.mjs            pembacaan & normalisasi 3 tipe soal
+    similarity.mjs        mesin anti-duplikasi (MinHash, LSH, TF-IDF)
+    validator.mjs         validasi struktural, pedagogis, keterbacaan
+    llm.mjs               klien Claude: streaming, retry, cache, hitung biaya
+    json.mjs              ekstraksi JSON tahan banting dari balasan model
+    store.mjs             penyimpanan JSONL yang bisa disambung
+  prompts/
+    style.mjs             panduan gaya pembahasan & aturan orisinalitas
+    solve.mjs             prompt tahap solve
+    generate.mjs          prompt tahap generate
+  commands/               solve, generate, import, verify, export, review
+data/                     hasil kerja (jsonl, bisa disambung)
+out/                      berkas siap pakai
+```
+
+---
+
+## Catatan penting
+
+- **Kunci jawaban tetap perlu ditinjau guru mapel.** Model menandai sendiri soal
+  yang membuatnya ragu, dan `solve` menampilkan daftarnya. Tinjau yang itu lebih
+  dulu; ini bank soal untuk siswa, bukan data internal.
+- **Soal bergambar tidak diregenerate menjadi soal bergambar.** Model diminta
+  menuliskan datanya sebagai teks atau tabel teks, karena ia tidak bisa membuat
+  gambar baru. Soal yang tetap merujuk gambar yang tidak ada akan ditolak validator.
+- **Penolakan itu pertanda baik.** Angka "ditolak duplikat" yang tinggi berarti
+  penyaringnya bekerja. Yang perlu dikhawatirkan justru kalau angkanya nol.
+- Prompt sistem di-cache, sehingga biaya nyata biasanya lebih rendah daripada
+  perkiraan `biaya`.
