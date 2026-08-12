@@ -73,6 +73,17 @@ a{color:var(--blue)}
 .tools{display:flex;gap:.5rem;align-items:center;margin-left:auto}
 .tools button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:6px;
   padding:.3rem .7rem;cursor:pointer;font:600 .8rem system-ui}
+.primary{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:.5rem 1.1rem;
+  cursor:pointer;font:600 .88rem system-ui}
+.primary:disabled{opacity:.55;cursor:progress}
+.form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+.form label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--muted)}
+.form select,.form input{min-width:150px}
+.status{margin:.8rem 0 0;font-size:.86rem}
+.status.err{color:var(--bad)} .status.ok{color:var(--ok)}
+.spin{display:inline-block;width:.8em;height:.8em;border:2px solid var(--line);
+  border-top-color:var(--navy);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <header>
   <h1 id="judul">Peninjau Soal &amp; Pembahasan</h1>
@@ -80,6 +91,7 @@ a{color:var(--blue)}
   <nav>
     <button data-tab="bandingkan" class="on">Bandingkan</button>
     <button data-tab="paket">Paket</button>
+    <button data-tab="buat">Buat Soal</button>
     <button data-tab="ringkasan">Ringkasan</button>
   </nav>
 </header>
@@ -88,7 +100,347 @@ a{color:var(--blue)}
   <div class="filters" id="filters"></div>
   <div id="isi"><div class="empty">Memuat…</div></div>
 </main>
-<script id="snapshot-data" type="application/json">{"event":"Tryout TKA SMA PREMIS 2026 #01 - Wajib dan Pilihan","dibuatPada":"2026-08-12T03:13:47.659Z","ringkasan":{"soalAsli":300,"terpecahkan":5,"hasilRegenerate":1,"paketTersedia":[2],"sudahDinilai":0,"punyaPembahasanTim":0},"bandingkan":[{"id":"a31768e7-f29c-4f13-8e60-dd8bee8a5ede","nomor":1,"subject":"Bahasa Indonesia","type":"MULTIPLE_CHOICE","soal":"Perubahan Iklim, Bagaimana Lahan Gambut Amazon Kini Berhenti Menyerap Karbon?\nSebuah lahan gambut di Amazon, Peru, yang biasanya menyerap karbon dalam jumlah besar, kini berubah fungsi. Lahan gambut tersebut berubah fungsi menjadi netral karbon. Berdasarkan studi yang dilakukan oleh Jeffrey Wood sebagai biometeorolog dari University of Missouri, pada tahun 2018 dan 2019, lahan gambut yang terdapat di Amazon berfungsi sebagai penyerap karbon yang kuat. Namun, pada 2022, fungsi itu berubah menjadi netral karbon yang membuat daya serapnya menurun. Anehnya, perubahan ini tidak disertai tanda-tanda gangguan manusia, seperti lahan gambut dikeringkan atau pohon yang ditebang secara ilegal. Tahun itu juga bukan merupakan musim kering yang ekstrem.\nSetelah dilakukan penelitian, menurut Wood, ada dua faktor utama yang menyebabkan perubahan tersebut. Pertama, periode berkepanjangan tanpa awan dan intensitas sinar matahari yang tinggi membatasi fotosintesis tanaman sehingga menghambat pertumbuhan dan daya serap karbonnya. Kedua, penurunan muka air tanah menyebabkan bagian atas gambut lebih terbuka terhadap udara sehingga lebih banyak oksigen masuk dan mempercepat dekomposisi oleh bakteri. Akibatnya, karbondioksida dan metana dilepaskan dalam jumlah lebih besar dari biasanya.\nMeski perubahan tersebut terjadi tanpa gangguan manusia secara langsung, bukan berarti bahwa manusia tidak memengaruhinya sama sekali. Di kawasan Amazon, terdapat permukiman hasil dari deforestasi. Hal tersebut menyebabkan perubahan pola cuaca lokal yang berdampak pada perubahan iklim jangka panjang yang memungkinkan fungsi lahan gambut berubah.\n(Diadaptasi dari https://nationalgeographic.grid.id/read/134276161/perubahan-iklim-bagaimana-lahan-gambut-amazon-kini-berhenti-menyerap-karbon)\nMakna istilah deforestasi pada paragraf terakhir bacaan tersebut adalah ….","opsi":["penebangan pohon secara ilegal","proses pengeringan lahan gambut secara alami","proses perubahan lahan untuk membuat permukiman","penebangan hutan yang dilakukan untuk alih fungsi lahan","pembalakan liar yang dilakukan untuk merusak lahan gambut"],"labelOpsi":null,"media":[],"kunci":"D","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Yang diuji adalah menentukan makna istilah dari konteksnya. Makna yang dicari bukan definisi kamus yang paling umum, melainkan makna yang paling pas dengan cara istilah itu dipakai di dalam bacaan.","langkah":["Temukan dulu kalimat yang memuat istilahnya. Di paragraf terakhir tertulis: 'Di kawasan Amazon, terdapat permukiman hasil dari deforestasi.' Frasa 'hasil dari' menandakan permukiman adalah akibatnya, sedangkan deforestasi adalah proses yang menyebabkan permukiman itu ada.","Pecah istilahnya menjadi bagian pembentuknya. Awalan de- berarti menghilangkan, forest berarti hutan. Arah maknanya adalah hilangnya hutan, bukan hilangnya satu dua batang pohon.","Kembalikan ke konteks. Hutan yang hilang pada kalimat itu berujung pada berdirinya permukiman, artinya lahannya beralih fungsi. Jadi makna yang dicari memuat dua unsur sekaligus: penebangan hutan, dan tujuannya untuk mengubah fungsi lahan.","Cocokkan dengan opsi. Hanya opsi D yang memuat kedua unsur itu."],"kesimpulan":"Opsi D benar karena menyebut peristiwanya (penebangan hutan) sekaligus tujuannya (alih fungsi lahan). Opsi lain hanya mengambil salah satu unsur, atau menambahkan unsur yang tidak ada dalam bacaan.","distraktor":[{"opsi":"A","alasan":"Menyempitkan objeknya menjadi 'pohon' dan menambahkan syarat 'ilegal'. Bacaan justru memisahkan keduanya: pada paragraf pertama, 'pohon yang ditebang secara ilegal' disebut sebagai contoh gangguan manusia yang TIDAK ditemukan di lokasi itu. Kalau deforestasi sama artinya dengan penebangan ilegal, paragraf pertama dan paragraf terakhir jadi saling bertentangan."},{"opsi":"B","alasan":"Menggeser topiknya ke pengeringan lahan gambut dan menyebutnya proses alami. Deforestasi adalah tindakan manusia terhadap hutan; pengeringan gambut yang alami dibahas di bagian lain bacaan sebagai penyebab yang berbeda."},{"opsi":"C","alasan":"Tertukar antara sebab dan akibat. Permukiman adalah hasil dari deforestasi, bukan arti dari deforestasi itu sendiri. Opsi ini juga menghilangkan unsur hutan, padahal itu inti istilahnya. Ini jebakan yang paling menggoda karena kata 'permukiman' memang muncul di kalimat yang sama."},{"opsi":"E","alasan":"Pembalakan liar memang salah satu bentuk penebangan, tetapi frasa 'untuk merusak lahan gambut' menambahkan niat yang tidak pernah disebut bacaan. Deforestasi dilakukan untuk memanfaatkan lahan, bukan dengan tujuan merusak."}]},"pembahasanTim":null,"blueprint":{"materi":"Membaca dan memahami teks informasi","subMateri":"Makna istilah berdasarkan konteks","kompetensi":"Siswa mampu menentukan makna sebuah istilah serapan berdasarkan konteks kalimat dan hubungan sebab-akibat di dalam bacaan.","levelKognitif":"C3","kesulitan":"sedang","tipeStimulus":"teks","konteks":"lahan gambut Amazon dan perubahan iklim","prasyarat":["Mengenali hubungan sebab-akibat antarkalimat","Memahami pembentukan kata serapan berawalan de-"]},"peringatan":[],"galat":[],"penilaian":null},{"id":"5197ff2d-49e0-4114-864b-fa6df250f14b","nomor":1,"subject":"Bahasa Inggris","type":"MULTIPLE_CHOICE","soal":"Children today are born into a digital world. Their online presence often begins before they can shape it themselves. While the long-term impact remains unclear, global regulators continue to improve data protection to ensure children’s safety online.\nParents and educators often ask, “How young is too young for internet use?” Digital literacy is now seen as essential, and many support early exposure to help children succeed in school. Completely cutting off access may be extreme, as the internet allows children to stay connected and engaged socially. However, proper guidance is needed to ensure safe and respectful internet use.\nSupporters argue that the internet can enhance basic skills like reading and writing through educational software. It also motivates children to complete tasks through games and interactive programs. Social media can aid in social development, helping children form friendships even before meeting in person.\nOn the other hand, early exposure brings serious risks. Children may come across violent or inappropriate content and lack the judgment to process it properly. This may lead to risky behavior or even criminal activities. Overuse may also result in social isolation, screen addiction, and health problems such as poor vision.\nAnother concern is that children may grow up influenced by biased or harmful views found online. Time spent in the virtual world may reduce real-world interaction and outdoor play.\nIn conclusion, the internet offers both advantages and dangers for children. Denying access completely is not the answer, but neither is unlimited use. A balanced approach—combining digital exposure with offline activities—is the best way to support children’s healthy development.\nAdaptation source:\nhttps://lighthousecareerhub.com\nThe objective of the text is to discuss ….","opsi":["how children benefit from early exposure to educational content online","why parents should delay introducing children to the internet","the advantages and disadvantages of children using the internet from a young age","the dangers of internet use that children are often exposed to","ways to discuss internet safety with children before allowing access"],"labelOpsi":null,"media":[],"kunci":"C","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Pertanyaan tentang objective atau tujuan teks menanyakan gagasan utama seluruh bacaan, bukan isi satu paragraf saja. Cara memastikannya adalah menelusuri alur paragraf dari awal sampai simpulan.","langkah":["Petakan isi tiap paragraf. Paragraf 1 sampai 3 memaparkan sisi positif internet bagi anak, seperti melatih membaca, menulis, dan bersosialisasi.","Paragraf 4 dan 5 berbalik arah dengan penanda 'On the other hand', lalu memaparkan risikonya: konten tidak pantas, kecanduan layar, gangguan penglihatan, dan berkurangnya interaksi nyata.","Baca simpulannya. Paragraf terakhir menyebut 'the internet offers both advantages and dangers for children' dan menutup dengan usulan pendekatan seimbang.","Karena teks memberi porsi yang berimbang pada kedua sisi dan menyimpulkan keduanya, tujuannya adalah membahas keuntungan sekaligus kerugian, bukan memihak salah satu."],"kesimpulan":"Opsi C benar karena mencakup kedua sisi yang dibahas sepanjang teks dan sejalan dengan kalimat simpulannya. Cara cepat memeriksanya: kalau sebuah opsi hanya mewakili sebagian paragraf, opsi itu terlalu sempit untuk menjadi tujuan keseluruhan teks.","distraktor":[{"opsi":"A","alasan":"Hanya mengambil isi paragraf 3. Manfaat memang dibahas, tetapi mengabaikan paragraf 4 dan 5 yang porsinya sama besar."},{"opsi":"B","alasan":"Bertentangan dengan isi teks. Bacaan justru menyebut 'Completely cutting off access may be extreme', jadi penulis tidak menganjurkan penundaan akses."},{"opsi":"D","alasan":"Hanya mengambil sisi risiko dari paragraf 4 dan 5. Jebakan yang paling menggoda karena bagian ini terasa paling menonjol, padahal teks tidak berhenti di situ."},{"opsi":"E","alasan":"Membahas cara berdiskusi soal keamanan internet dengan anak. Teks memang menyebut perlunya 'proper guidance', tetapi tidak pernah menguraikan langkah atau caranya."}]},"pembahasanTim":null,"blueprint":{"materi":"Reading comprehension","subMateri":"Identifying the objective or main idea of a discussion text","kompetensi":"Siswa mampu menentukan tujuan keseluruhan sebuah teks diskusi dengan menelusuri alur argumen dari paparan sisi positif, sisi negatif, hingga simpulannya.","levelKognitif":"C4","kesulitan":"sedang","tipeStimulus":"teks","konteks":"anak dan penggunaan internet sejak dini","prasyarat":["Mengenali struktur teks diskusi","Memahami penanda pertentangan seperti on the other hand dan however"]},"peringatan":[],"galat":[],"penilaian":null},{"id":"d3de9e60-fc55-4b7e-b94e-213177a22bb7","nomor":1,"subject":"Ekonomi","type":"MULTIPLE_CHOICE","soal":"Teori yang dicetuskan oleh Thomas Robert Malthus menyebutkan bahwa pertumbuhan manusia jauh lebih pesat dibanding pertumbuhan alat pemuas kebutuhan. Akibat yang mungkin terjadi akibat ketidakseimbangan pertumbuhan penduduk dan alat pemuas kebutuhan adalah ….","opsi":["terjadi surplus pangan sehingga harga pangan turun","kelangkaan pangan karena penduduk tumbuh lebih cepat","terjadi pemerataan kesejahteraan antar masyarakat","produksi pangan otomatis menyesuaikan jumlah penduduk","perekonomian menjadi stabil dan tidak ada krisis"],"labelOpsi":null,"media":[],"kunci":"B","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Teori Malthus membandingkan dua laju pertumbuhan: jumlah penduduk yang tumbuh berlipat (2, 4, 8, 16) dan jumlah alat pemuas kebutuhan yang tumbuh bertambah tetap (1, 2, 3, 4). Karena lajunya berbeda, cepat atau lambat kebutuhan akan melampaui persediaan.","langkah":["Baca ulang inti teorinya: pertumbuhan manusia jauh lebih pesat dibanding pertumbuhan alat pemuas kebutuhan.","Bayangkan akibatnya dengan angka sederhana. Kalau penduduk menjadi dua kali lipat sementara pangan hanya bertambah sedikit, jatah pangan per orang otomatis mengecil.","Kondisi ketika kebutuhan lebih besar daripada ketersediaan itulah yang dalam ekonomi disebut kelangkaan.","Cari opsi yang menyatakan kelangkaan sebagai akibat, dengan alasan penduduk tumbuh lebih cepat."],"kesimpulan":"Opsi B benar karena menyebut akibat yang tepat, yaitu kelangkaan pangan, sekaligus alasannya, yaitu laju pertumbuhan penduduk yang melampaui laju pertumbuhan pangan. Inilah kesimpulan pokok teori Malthus.","distraktor":[{"opsi":"A","alasan":"Surplus berarti persediaan berlebih, kebalikan dari yang diramalkan Malthus. Harga pangan pada kondisi langka justru naik, bukan turun."},{"opsi":"C","alasan":"Pemerataan kesejahteraan tidak berhubungan langsung dengan selisih laju pertumbuhan penduduk dan pangan. Kelangkaan malah cenderung memperlebar jurang, karena yang berdaya beli rendah paling dulu kesulitan."},{"opsi":"D","alasan":"Ini justru sanggahan terhadap Malthus, bukan akibat dari teorinya. Anggapan bahwa produksi otomatis menyesuaikan mengabaikan keterbatasan lahan dan sumber daya yang menjadi dasar argumen Malthus."},{"opsi":"E","alasan":"Perekonomian yang stabil adalah kondisi seimbang, sedangkan yang sedang dibahas adalah akibat dari ketidakseimbangan. Opsi ini menjawab hal yang berlawanan dengan pertanyaannya."}]},"pembahasanTim":null,"blueprint":{"materi":"Konsep dasar ilmu ekonomi","subMateri":"Kelangkaan dan teori pertumbuhan penduduk Malthus","kompetensi":"Siswa mampu menyimpulkan akibat ketidakseimbangan antara laju pertumbuhan penduduk dan laju pertumbuhan alat pemuas kebutuhan berdasarkan teori Malthus.","levelKognitif":"C4","kesulitan":"mudah","tipeStimulus":"teks","konteks":"teori kependudukan Malthus","prasyarat":["Memahami pengertian kelangkaan","Membedakan pertumbuhan berlipat dan pertumbuhan bertambah tetap"]},"peringatan":[],"galat":[],"penilaian":null},{"id":"e3e7f57a-7edd-426d-a84d-735d067a2399","nomor":1,"subject":"Matematika","type":"SUB_QUESTIONS","soal":"Mipi memelihara seekor hewan jenis X dan dianjurkan untuk mendapatkan nutrisi harian tambahan zat A dan zat B. Tambahan nutrisi zat A setidaknya $20$ gram per hari dan zat B setidaknya $12$ gram per hari. Sebungkus pakan basah mengandung $5$ gram zat A dan $1$ gram zat B, sedangkan sebungkus pakan kering mengandung $2$ gram zat A dan $2$ gram zat B. Harga sebungkus pakan basah dan pakan kering berturut-turut adalah $\\text{Rp}10{.}000{,}00$ dan $\\text{Rp}8{.}000{,}00$.\nApabila Mipi ingin memberi nutrisi sesuai anjuran dengan biaya harian minimum, tentukan benar atau salah untuk setiap pernyataan berikut!","opsi":["Biaya harian minimum untuk memberikan nutrisi tambahan sesuai anjuran terjadi ketika membeli $2$ bungkus pakan basah dan $5$ bungkus pakan kering.","Biaya harian minimum untuk memberikan nutrisi tambahan sesuai anjuran adalah $\\text{Rp}60.000{,}00$.","Jika pada suatu hari Mipi ingin membeli $3$ bungkus pakan basah dan $6$ bungkus pakan kering, selisih biaya hari itu dan biaya minimum adalah $\\text{Rp}18{.}000{,}00$."],"labelOpsi":["Benar","Salah"],"media":[],"kunci":"1) Benar  2) Benar  3) Benar","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Ini soal program linear: mencari biaya terkecil yang tetap memenuhi semua syarat minimum. Sifat yang dipakai adalah nilai optimum fungsi biaya selalu jatuh di salah satu titik sudut daerah penyelesaian, sehingga cukup memeriksa titik-titik sudutnya saja.","langkah":["Misalkan $x$ = banyak bungkus pakan basah dan $y$ = banyak bungkus pakan kering.","Terjemahkan syaratnya menjadi pertidaksamaan. Zat A minimal $20$ gram: $5x + 2y \\ge 20$. Zat B minimal $12$ gram: $x + 2y \\ge 12$. Keduanya memakai tanda $\\ge$ karena soal menyebut 'setidaknya'.","Tulis fungsi biayanya: $B = 10.000x + 8.000y$, dan yang dicari adalah nilai terkecilnya.","Cari perpotongan kedua garis pembatas. Kurangkan $x + 2y = 12$ dari $5x + 2y = 20$, diperoleh $4x = 8$ sehingga $x = 2$. Substitusikan kembali: $2 + 2y = 12$, jadi $y = 5$. Titik sudut pertama $(2,5)$.","Cari titik sudut di sumbu. Untuk $x = 0$: dari $2y = 20$ didapat $y = 10$, dan syarat zat B ikut terpenuhi karena $0 + 2(10) = 20 \\ge 12$, jadi $(0,10)$ sah. Untuk $y = 0$: dari $x = 12$, syarat zat A terpenuhi karena $5(12) = 60 \\ge 20$, jadi $(12,0)$ sah. Titik $(4,0)$ tidak boleh dipakai karena zat B-nya hanya $4$ gram, masih kurang dari $12$.","Hitung biaya di setiap titik sudut. Di $(0,10)$: $8.000(10) = 80.000$. Di $(2,5)$: $10.000(2) + 8.000(5) = 20.000 + 40.000 = 60.000$. Di $(12,0)$: $10.000(12) = 120.000$. Yang terkecil adalah $60.000$ di titik $(2,5)$.","Uji pernyataan ketiga. Untuk $3$ bungkus basah dan $6$ bungkus kering: $10.000(3) + 8.000(6) = 30.000 + 48.000 = 78.000$. Selisihnya terhadap biaya minimum adalah $78.000 - 60.000 = 18.000$."],"kesimpulan":"Biaya harian terkecil tercapai saat membeli $2$ bungkus pakan basah dan $5$ bungkus pakan kering, yaitu $\\text{Rp}60.000{,}00$. Untuk pembelian $3$ dan $6$ bungkus, selisih biayanya terhadap biaya minimum adalah $\\text{Rp}18.000{,}00$. Ketiga pernyataan cocok dengan hasil hitungan, sehingga ketiganya bernilai Benar.","distraktor":[{"opsi":"Pernyataan 1","alasan":"Sering dinilai salah kalau titik $(0,10)$ dikira paling hemat karena hanya membeli satu jenis pakan yang harganya lebih murah per bungkus. Padahal totalnya $\\text{Rp}80.000{,}00$, lebih mahal daripada di titik $(2,5)$."},{"opsi":"Pernyataan 2","alasan":"Angka $\\text{Rp}80.000{,}00$ muncul kalau perhitungan berhenti di titik $(0,10)$, dan $\\text{Rp}120.000{,}00$ kalau berhenti di titik $(12,0)$. Keduanya memang titik sudut yang sah, tetapi bukan yang termurah. Kesalahan lain muncul kalau titik $(4,0)$ ikut dihitung padahal syarat zat B belum terpenuhi."},{"opsi":"Pernyataan 3","alasan":"Angka $\\text{Rp}78.000{,}00$ muncul kalau yang ditulis biaya harinya saja tanpa dikurangi biaya minimum. Angka $\\text{Rp}30.000{,}00$ muncul kalau yang dibandingkan hanya bagian pakan basahnya."}]},"pembahasanTim":null,"blueprint":{"materi":"Program linear","subMateri":"Nilai minimum fungsi objektif pada daerah penyelesaian","kompetensi":"Siswa mampu menyusun model matematika berupa sistem pertidaksamaan linear dua variabel dari masalah kontekstual, menentukan titik-titik sudut daerah penyelesaiannya, lalu menghitung nilai optimum fungsi objektif dan membandingkannya dengan skenario lain.","levelKognitif":"C4","kesulitan":"sulit","tipeStimulus":"kasus","konteks":"pembelian pakan hewan peliharaan","prasyarat":["Menyelesaikan sistem persamaan linear dua variabel","Menentukan daerah penyelesaian pertidaksamaan linear","Menghitung nilai fungsi objektif di titik sudut"]},"peringatan":["Semua pernyataan berkunci sama; pola begini mudah ditebak siswa tanpa memahami materi."],"galat":[],"penilaian":null},{"id":"349b02a7-3729-4c4e-8f2b-95601a0a25af","nomor":1,"subject":"Sejarah","type":"MULTIPLE_CHOICE","soal":"Perubahan dan keberlanjutan dalam sejarah terlihat pada masa transisi dari kerajaan Hindu-Buddha menjadi kerajaan Islam di Indonesia. Salah satu bentuk keberlanjutan tersebut adalah ….","opsi":["sistem pemerintahan kerajaan Islam sepenuhnya meniru model pemerintahan Eropa","struktur sosial masyarakat dihapus total dan diganti dengan sistem kasta baru","gelar raja tetap digunakan, tetapi disesuaikan dengan ajaran Islam seperti “sultan”","tradisi Hindu-Buddha tidak berpengaruh sama sekali dalam budaya kerajaan Islam","sistem perdagangan tidak lagi berperan penting dalam kehidupan masyarakat"],"labelOpsi":null,"media":[],"kunci":"C","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Dalam ilmu sejarah, perubahan berarti hal yang berbeda dari masa sebelumnya, sedangkan keberlanjutan berarti hal lama yang tetap dipakai meski zamannya sudah berganti. Soal ini menanyakan keberlanjutan, jadi yang dicari adalah unsur lama yang bertahan, bukan unsur yang hilang atau diganti.","langkah":["Perhatikan kata kunci pada perintahnya: 'bentuk keberlanjutan'. Artinya jawaban harus menunjukkan sesuatu dari masa Hindu-Buddha yang masih ada pada masa kerajaan Islam.","Singkirkan lebih dulu opsi yang justru menggambarkan pemutusan total, karena itu kebalikan dari keberlanjutan.","Periksa opsi yang tersisa terhadap fakta sejarah. Pada masa Hindu-Buddha, penguasa bergelar raja atau maharaja dan dianggap punya kedudukan istimewa. Pada masa Islam, kedudukan penguasa tunggal itu tetap ada, hanya gelarnya menyesuaikan menjadi sultan atau susuhunan.","Pastikan opsi itu memuat dua sisi sekaligus: ada yang bertahan (kedudukan raja sebagai penguasa tertinggi) dan ada yang menyesuaikan (gelarnya). Inilah gambaran khas perubahan yang berkelanjutan."],"kesimpulan":"Opsi C benar karena menunjukkan unsur lama yang tetap hidup, yaitu institusi raja, sekaligus penyesuaiannya terhadap ajaran baru lewat pemakaian gelar sultan. Proses Islamisasi di Nusantara memang berlangsung bertahap dan menyerap, bukan menghapus tatanan yang sudah ada.","distraktor":[{"opsi":"A","alasan":"Model pemerintahan Eropa baru masuk jauh kemudian lewat kolonialisme, bukan pada masa peralihan Hindu-Buddha ke Islam. Opsi ini juga tidak menjawab pertanyaan karena meniru model asing berarti perubahan, bukan keberlanjutan."},{"opsi":"B","alasan":"Frasa 'dihapus total' langsung bertentangan dengan konsep keberlanjutan. Selain itu sistem kasta tidak dikenal dalam ajaran Islam, sehingga 'kasta baru' tidak punya dasar sejarah."},{"opsi":"D","alasan":"Justru sebaliknya. Pengaruh Hindu-Buddha tetap terlihat pada budaya kerajaan Islam, misalnya pada arsitektur masjid beratap tumpang, tradisi sekaten, dan penggunaan gamelan. Opsi ini menyangkal keberlanjutan yang sedang ditanyakan."},{"opsi":"E","alasan":"Perdagangan justru makin penting pada masa kerajaan Islam, karena jalur dagang itulah yang membawa masuk Islam dan menjadi tulang punggung kerajaan pesisir seperti Demak, Aceh, dan Ternate."}]},"pembahasanTim":null,"blueprint":{"materi":"Konsep berpikir sejarah","subMateri":"Perubahan dan keberlanjutan pada masa Islamisasi Nusantara","kompetensi":"Siswa mampu membedakan unsur perubahan dan unsur keberlanjutan pada masa peralihan kerajaan Hindu-Buddha ke kerajaan Islam di Indonesia.","levelKognitif":"C4","kesulitan":"sedang","tipeStimulus":"tanpa stimulus","konteks":"peralihan kerajaan Hindu-Buddha ke Islam","prasyarat":["Memahami konsep perubahan dan keberlanjutan dalam sejarah","Mengetahui ciri pemerintahan kerajaan Hindu-Buddha dan kerajaan Islam"]},"peringatan":[],"galat":[],"penilaian":null}],"paket":[{"id":"p02:a31768e7-f29c-4f13-8e60-dd8bee8a5ede","paket":2,"slot":"a31768e7-f29c-4f13-8e60-dd8bee8a5ede","nomor":1,"subject":"Bahasa Indonesia","type":"MULTIPLE_CHOICE","soal":"Sabuk Hijau Pantai Utara Jawa yang Kian Menipis\nGaris pantai di sepanjang utara Jawa terus bergeser ke arah daratan. Badan Informasi Geospasial mencatat sebagian desa pesisir Demak kehilangan puluhan meter daratan setiap tahun, bahkan beberapa dukuh kini hanya bisa dijangkau dengan perahu. Warga yang dulu bertani padi beralih menjadi petambak, lalu perlahan meninggalkan kampungnya.\nPenyebabnya berlapis. Tambak udang yang dibuka besar-besaran sejak dekade 1990-an menyingkirkan hutan bakau yang selama ini meredam energi gelombang. Di saat bersamaan, pengambilan air tanah oleh industri membuat permukaan tanah turun beberapa sentimeter tiap tahun. Ketika dua hal itu bertemu dengan naiknya muka air laut, laju abrasi menjadi jauh lebih cepat daripada kemampuan pantai memulihkan diri.\nSejumlah kelompok warga kini menanam kembali bakau di jalur yang dulu ditebangi. Bibit ditanam rapat pada garis surut terendah, lalu dijaga sampai akar tunjangnya cukup kuat menahan lumpur. Cara ini tidak mengembalikan daratan yang telanjur hilang, tetapi memperlambat lajunya sambil memulihkan tempat pemijahan ikan.\n(Diadaptasi dari laporan lapangan Kompas, 2024)\nMakna istilah abrasi pada paragraf kedua bacaan tersebut adalah ….","opsi":["naiknya permukaan air laut akibat mencairnya es kutub","turunnya permukaan tanah karena air tanah diambil berlebihan","pengikisan daratan pantai oleh gelombang dan arus laut","pengendapan lumpur di muara yang mempersempit alur sungai","masuknya air laut ke sumur warga sehingga airnya menjadi asin"],"labelOpsi":null,"kunci":"C","konteks":"hilangnya daratan pesisir Demak","pembahasan":{"konsep":"Yang diuji adalah menentukan makna istilah dari konteksnya. Pada bacaan ini beberapa gejala pesisir disebut berdampingan, sehingga istilah yang ditanya harus dipisahkan dari gejala lain di sekitarnya.","langkah":["Temukan kalimat yang memuat istilahnya: 'Ketika dua hal itu bertemu dengan naiknya muka air laut, laju abrasi menjadi jauh lebih cepat daripada kemampuan pantai memulihkan diri.'","Perhatikan bahwa kalimat itu menyebut naiknya muka air laut sebagai hal yang berbeda dari abrasi. Jadi abrasi bukan kenaikan muka air laut, melainkan akibat yang dipercepat olehnya.","Kaitkan dengan kalimat sebelumnya. Hutan bakau disebut berfungsi 'meredam energi gelombang'. Ketika peredam itu hilang, gelombang menghantam daratan secara langsung.","Hubungkan dengan paragraf pertama yang menyebut daratan berkurang puluhan meter tiap tahun. Peristiwa yang cocok adalah terkikisnya daratan pantai oleh gelombang dan arus."],"kesimpulan":"Opsi C benar karena menyebut prosesnya (pengikisan daratan pantai) sekaligus pelakunya (gelombang dan arus laut), dan itulah yang menjelaskan mengapa garis pantai terus mundur.","distraktor":[{"opsi":"A","alasan":"Kenaikan muka air laut memang disebut, tetapi bacaan menempatkannya sebagai faktor yang mempercepat abrasi, bukan sebagai abrasi itu sendiri. Menjawab ini berarti menyamakan penyebab dengan peristiwanya."},{"opsi":"B","alasan":"Ini penjelasan untuk penurunan muka tanah akibat pengambilan air tanah, yang di bacaan disebut sebagai faktor terpisah. Jebakan yang menggoda karena kalimatnya berdekatan."},{"opsi":"D","alasan":"Pengendapan lumpur adalah sedimentasi, yaitu kebalikan dari pengikisan. Kalau ini yang terjadi, daratan justru bertambah, bukan berkurang."},{"opsi":"E","alasan":"Masuknya air laut ke sumur disebut intrusi air laut. Gejala ini sering menyertai kerusakan pesisir, tetapi tidak dibahas di bacaan dan tidak menjelaskan mundurnya garis pantai."}]},"verifikasi":"Kunci diperiksa dengan memastikan opsi C satu-satunya yang menjelaskan berkurangnya daratan, sedangkan opsi A, B, dan E menamai gejala pesisir lain yang berbeda.","blueprint":{"materi":"Membaca dan memahami teks informasi","subMateri":"Makna istilah berdasarkan konteks","kompetensi":"Siswa mampu menentukan makna sebuah istilah serapan berdasarkan konteks kalimat dan hubungan sebab-akibat di dalam bacaan.","levelKognitif":"C3","kesulitan":"sedang","tipeStimulus":"teks","konteks":"lahan gambut Amazon dan perubahan iklim","prasyarat":["Mengenali hubungan sebab-akibat antarkalimat","Memahami pembentukan kata serapan berawalan de-"]},"kemiripan":{"terhadap":"asli:a31768e7-f29c-4f13-8e60-dd8bee8a5ede","cosine":0.07,"jaccard":0},"peringatan":[],"galat":[],"asal":{"soal":"Perubahan Iklim, Bagaimana Lahan Gambut Amazon Kini Berhenti Menyerap Karbon?\nSebuah lahan gambut di Amazon, Peru, yang biasanya menyerap karbon dalam jumlah besar, kini berubah fungsi. Lahan gambut tersebut berubah fungsi menjadi netral karbon. Berdasarkan studi yang dilakukan oleh Jeffrey Wood sebagai biometeorolog dari University of Missouri, pada tahun 2018 dan 2019, lahan gambut yang terdapat di Amazon berfungsi sebagai penyerap karbon yang kuat. Namun, pada 2022, fungsi itu berubah menjadi netral karbon yang membuat daya serapnya menurun. Anehnya, perubahan ini tidak disertai tanda-tanda gangguan manusia, seperti lahan gambut dikeringkan atau pohon yang ditebang secara ilegal. Tahun itu juga bukan merupakan musim kering yang ekstrem.\nSetelah dilakukan penelitian, menurut Wood, ada dua faktor utama yang menyebabkan perubahan tersebut. Pertama, periode berkepanjangan tanpa awan dan intensitas sinar matahari yang tinggi membatasi fotosintesis tanaman sehingga menghambat pertumbuhan dan daya serap karbonnya. Kedua, penurunan muka air tanah menyebabkan bagian atas gambut lebih terbuka terhadap udara sehingga lebih banyak oksigen masuk dan mempercepat dekomposisi oleh bakteri. Akibatnya, karbondioksida dan metana dilepaskan dalam jumlah lebih besar dari biasanya.\nMeski perubahan tersebut terjadi tanpa gangguan manusia secara langsung, bukan berarti bahwa manusia tidak memengaruhinya sama sekali. Di kawasan Amazon, terdapat permukiman hasil dari deforestasi. Hal tersebut menyebabkan perubahan pola cuaca lokal yang berdampak pada perubahan iklim jangka panjang yang memungkinkan fungsi lahan gambut berubah.\n(Diadaptasi dari https://nationalgeographic.grid.id/read/134276161/perubahan-iklim-bagaimana-lahan-gambut-amazon-kini-berhenti-menyerap-karbon)\nMakna istilah deforestasi pada paragraf terakhir bacaan tersebut adalah ….","opsi":["penebangan pohon secara ilegal","proses pengeringan lahan gambut secara alami","proses perubahan lahan untuk membuat permukiman","penebangan hutan yang dilakukan untuk alih fungsi lahan","pembalakan liar yang dilakukan untuk merusak lahan gambut"],"nomor":1},"penilaian":null}],"laporanVerifikasi":{"cakupan":{"soalAsli":300,"terpecahkan":5,"hasilRegenerate":1},"duplikasi":{"diperiksa":301,"temuan":[]},"validasi":{"total":6,"bergalat":[],"catatanTerbanyak":{"Semua pernyataan berkunci sama":1}},"paket":{"2":{"jumlahSoal":1,"temuan":[]}}}}</script>
+<script id="snapshot-data" type="application/json">{"event":"Tryout TKA SMA PREMIS 2026 #01 - Wajib dan Pilihan","dibuatPada":"2026-08-12T03:33:13.260Z","ringkasan":{"soalAsli":300,"terpecahkan":5,"hasilRegenerate":1,"paketTersedia":[2],"sudahDinilai":0,"punyaPembahasanTim":0},"bandingkan":[{"id":"a31768e7-f29c-4f13-8e60-dd8bee8a5ede","nomor":1,"subject":"Bahasa Indonesia","type":"MULTIPLE_CHOICE","soal":"Perubahan Iklim, Bagaimana Lahan Gambut Amazon Kini Berhenti Menyerap Karbon?\nSebuah lahan gambut di Amazon, Peru, yang biasanya menyerap karbon dalam jumlah besar, kini berubah fungsi. Lahan gambut tersebut berubah fungsi menjadi netral karbon. Berdasarkan studi yang dilakukan oleh Jeffrey Wood sebagai biometeorolog dari University of Missouri, pada tahun 2018 dan 2019, lahan gambut yang terdapat di Amazon berfungsi sebagai penyerap karbon yang kuat. Namun, pada 2022, fungsi itu berubah menjadi netral karbon yang membuat daya serapnya menurun. Anehnya, perubahan ini tidak disertai tanda-tanda gangguan manusia, seperti lahan gambut dikeringkan atau pohon yang ditebang secara ilegal. Tahun itu juga bukan merupakan musim kering yang ekstrem.\nSetelah dilakukan penelitian, menurut Wood, ada dua faktor utama yang menyebabkan perubahan tersebut. Pertama, periode berkepanjangan tanpa awan dan intensitas sinar matahari yang tinggi membatasi fotosintesis tanaman sehingga menghambat pertumbuhan dan daya serap karbonnya. Kedua, penurunan muka air tanah menyebabkan bagian atas gambut lebih terbuka terhadap udara sehingga lebih banyak oksigen masuk dan mempercepat dekomposisi oleh bakteri. Akibatnya, karbondioksida dan metana dilepaskan dalam jumlah lebih besar dari biasanya.\nMeski perubahan tersebut terjadi tanpa gangguan manusia secara langsung, bukan berarti bahwa manusia tidak memengaruhinya sama sekali. Di kawasan Amazon, terdapat permukiman hasil dari deforestasi. Hal tersebut menyebabkan perubahan pola cuaca lokal yang berdampak pada perubahan iklim jangka panjang yang memungkinkan fungsi lahan gambut berubah.\n(Diadaptasi dari https://nationalgeographic.grid.id/read/134276161/perubahan-iklim-bagaimana-lahan-gambut-amazon-kini-berhenti-menyerap-karbon)\nMakna istilah deforestasi pada paragraf terakhir bacaan tersebut adalah ….","opsi":["penebangan pohon secara ilegal","proses pengeringan lahan gambut secara alami","proses perubahan lahan untuk membuat permukiman","penebangan hutan yang dilakukan untuk alih fungsi lahan","pembalakan liar yang dilakukan untuk merusak lahan gambut"],"labelOpsi":null,"media":[],"kunci":"D","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Yang diuji adalah menentukan makna istilah dari konteksnya. Makna yang dicari bukan definisi kamus yang paling umum, melainkan makna yang paling pas dengan cara istilah itu dipakai di dalam bacaan.","langkah":["Temukan dulu kalimat yang memuat istilahnya. Di paragraf terakhir tertulis: 'Di kawasan Amazon, terdapat permukiman hasil dari deforestasi.' Frasa 'hasil dari' menandakan permukiman adalah akibatnya, sedangkan deforestasi adalah proses yang menyebabkan permukiman itu ada.","Pecah istilahnya menjadi bagian pembentuknya. Awalan de- berarti menghilangkan, forest berarti hutan. Arah maknanya adalah hilangnya hutan, bukan hilangnya satu dua batang pohon.","Kembalikan ke konteks. Hutan yang hilang pada kalimat itu berujung pada berdirinya permukiman, artinya lahannya beralih fungsi. Jadi makna yang dicari memuat dua unsur sekaligus: penebangan hutan, dan tujuannya untuk mengubah fungsi lahan.","Cocokkan dengan opsi. Hanya opsi D yang memuat kedua unsur itu."],"kesimpulan":"Opsi D benar karena menyebut peristiwanya (penebangan hutan) sekaligus tujuannya (alih fungsi lahan). Opsi lain hanya mengambil salah satu unsur, atau menambahkan unsur yang tidak ada dalam bacaan.","distraktor":[{"opsi":"A","alasan":"Menyempitkan objeknya menjadi 'pohon' dan menambahkan syarat 'ilegal'. Bacaan justru memisahkan keduanya: pada paragraf pertama, 'pohon yang ditebang secara ilegal' disebut sebagai contoh gangguan manusia yang TIDAK ditemukan di lokasi itu. Kalau deforestasi sama artinya dengan penebangan ilegal, paragraf pertama dan paragraf terakhir jadi saling bertentangan."},{"opsi":"B","alasan":"Menggeser topiknya ke pengeringan lahan gambut dan menyebutnya proses alami. Deforestasi adalah tindakan manusia terhadap hutan; pengeringan gambut yang alami dibahas di bagian lain bacaan sebagai penyebab yang berbeda."},{"opsi":"C","alasan":"Tertukar antara sebab dan akibat. Permukiman adalah hasil dari deforestasi, bukan arti dari deforestasi itu sendiri. Opsi ini juga menghilangkan unsur hutan, padahal itu inti istilahnya. Ini jebakan yang paling menggoda karena kata 'permukiman' memang muncul di kalimat yang sama."},{"opsi":"E","alasan":"Pembalakan liar memang salah satu bentuk penebangan, tetapi frasa 'untuk merusak lahan gambut' menambahkan niat yang tidak pernah disebut bacaan. Deforestasi dilakukan untuk memanfaatkan lahan, bukan dengan tujuan merusak."}]},"pembahasanTim":null,"blueprint":{"materi":"Membaca dan memahami teks informasi","subMateri":"Makna istilah berdasarkan konteks","kompetensi":"Siswa mampu menentukan makna sebuah istilah serapan berdasarkan konteks kalimat dan hubungan sebab-akibat di dalam bacaan.","levelKognitif":"C3","kesulitan":"sedang","tipeStimulus":"teks","konteks":"lahan gambut Amazon dan perubahan iklim","prasyarat":["Mengenali hubungan sebab-akibat antarkalimat","Memahami pembentukan kata serapan berawalan de-"]},"peringatan":[],"galat":[],"penilaian":null},{"id":"5197ff2d-49e0-4114-864b-fa6df250f14b","nomor":1,"subject":"Bahasa Inggris","type":"MULTIPLE_CHOICE","soal":"Children today are born into a digital world. Their online presence often begins before they can shape it themselves. While the long-term impact remains unclear, global regulators continue to improve data protection to ensure children’s safety online.\nParents and educators often ask, “How young is too young for internet use?” Digital literacy is now seen as essential, and many support early exposure to help children succeed in school. Completely cutting off access may be extreme, as the internet allows children to stay connected and engaged socially. However, proper guidance is needed to ensure safe and respectful internet use.\nSupporters argue that the internet can enhance basic skills like reading and writing through educational software. It also motivates children to complete tasks through games and interactive programs. Social media can aid in social development, helping children form friendships even before meeting in person.\nOn the other hand, early exposure brings serious risks. Children may come across violent or inappropriate content and lack the judgment to process it properly. This may lead to risky behavior or even criminal activities. Overuse may also result in social isolation, screen addiction, and health problems such as poor vision.\nAnother concern is that children may grow up influenced by biased or harmful views found online. Time spent in the virtual world may reduce real-world interaction and outdoor play.\nIn conclusion, the internet offers both advantages and dangers for children. Denying access completely is not the answer, but neither is unlimited use. A balanced approach—combining digital exposure with offline activities—is the best way to support children’s healthy development.\nAdaptation source:\nhttps://lighthousecareerhub.com\nThe objective of the text is to discuss ….","opsi":["how children benefit from early exposure to educational content online","why parents should delay introducing children to the internet","the advantages and disadvantages of children using the internet from a young age","the dangers of internet use that children are often exposed to","ways to discuss internet safety with children before allowing access"],"labelOpsi":null,"media":[],"kunci":"C","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Pertanyaan tentang objective atau tujuan teks menanyakan gagasan utama seluruh bacaan, bukan isi satu paragraf saja. Cara memastikannya adalah menelusuri alur paragraf dari awal sampai simpulan.","langkah":["Petakan isi tiap paragraf. Paragraf 1 sampai 3 memaparkan sisi positif internet bagi anak, seperti melatih membaca, menulis, dan bersosialisasi.","Paragraf 4 dan 5 berbalik arah dengan penanda 'On the other hand', lalu memaparkan risikonya: konten tidak pantas, kecanduan layar, gangguan penglihatan, dan berkurangnya interaksi nyata.","Baca simpulannya. Paragraf terakhir menyebut 'the internet offers both advantages and dangers for children' dan menutup dengan usulan pendekatan seimbang.","Karena teks memberi porsi yang berimbang pada kedua sisi dan menyimpulkan keduanya, tujuannya adalah membahas keuntungan sekaligus kerugian, bukan memihak salah satu."],"kesimpulan":"Opsi C benar karena mencakup kedua sisi yang dibahas sepanjang teks dan sejalan dengan kalimat simpulannya. Cara cepat memeriksanya: kalau sebuah opsi hanya mewakili sebagian paragraf, opsi itu terlalu sempit untuk menjadi tujuan keseluruhan teks.","distraktor":[{"opsi":"A","alasan":"Hanya mengambil isi paragraf 3. Manfaat memang dibahas, tetapi mengabaikan paragraf 4 dan 5 yang porsinya sama besar."},{"opsi":"B","alasan":"Bertentangan dengan isi teks. Bacaan justru menyebut 'Completely cutting off access may be extreme', jadi penulis tidak menganjurkan penundaan akses."},{"opsi":"D","alasan":"Hanya mengambil sisi risiko dari paragraf 4 dan 5. Jebakan yang paling menggoda karena bagian ini terasa paling menonjol, padahal teks tidak berhenti di situ."},{"opsi":"E","alasan":"Membahas cara berdiskusi soal keamanan internet dengan anak. Teks memang menyebut perlunya 'proper guidance', tetapi tidak pernah menguraikan langkah atau caranya."}]},"pembahasanTim":null,"blueprint":{"materi":"Reading comprehension","subMateri":"Identifying the objective or main idea of a discussion text","kompetensi":"Siswa mampu menentukan tujuan keseluruhan sebuah teks diskusi dengan menelusuri alur argumen dari paparan sisi positif, sisi negatif, hingga simpulannya.","levelKognitif":"C4","kesulitan":"sedang","tipeStimulus":"teks","konteks":"anak dan penggunaan internet sejak dini","prasyarat":["Mengenali struktur teks diskusi","Memahami penanda pertentangan seperti on the other hand dan however"]},"peringatan":[],"galat":[],"penilaian":null},{"id":"d3de9e60-fc55-4b7e-b94e-213177a22bb7","nomor":1,"subject":"Ekonomi","type":"MULTIPLE_CHOICE","soal":"Teori yang dicetuskan oleh Thomas Robert Malthus menyebutkan bahwa pertumbuhan manusia jauh lebih pesat dibanding pertumbuhan alat pemuas kebutuhan. Akibat yang mungkin terjadi akibat ketidakseimbangan pertumbuhan penduduk dan alat pemuas kebutuhan adalah ….","opsi":["terjadi surplus pangan sehingga harga pangan turun","kelangkaan pangan karena penduduk tumbuh lebih cepat","terjadi pemerataan kesejahteraan antar masyarakat","produksi pangan otomatis menyesuaikan jumlah penduduk","perekonomian menjadi stabil dan tidak ada krisis"],"labelOpsi":null,"media":[],"kunci":"B","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Teori Malthus membandingkan dua laju pertumbuhan: jumlah penduduk yang tumbuh berlipat (2, 4, 8, 16) dan jumlah alat pemuas kebutuhan yang tumbuh bertambah tetap (1, 2, 3, 4). Karena lajunya berbeda, cepat atau lambat kebutuhan akan melampaui persediaan.","langkah":["Baca ulang inti teorinya: pertumbuhan manusia jauh lebih pesat dibanding pertumbuhan alat pemuas kebutuhan.","Bayangkan akibatnya dengan angka sederhana. Kalau penduduk menjadi dua kali lipat sementara pangan hanya bertambah sedikit, jatah pangan per orang otomatis mengecil.","Kondisi ketika kebutuhan lebih besar daripada ketersediaan itulah yang dalam ekonomi disebut kelangkaan.","Cari opsi yang menyatakan kelangkaan sebagai akibat, dengan alasan penduduk tumbuh lebih cepat."],"kesimpulan":"Opsi B benar karena menyebut akibat yang tepat, yaitu kelangkaan pangan, sekaligus alasannya, yaitu laju pertumbuhan penduduk yang melampaui laju pertumbuhan pangan. Inilah kesimpulan pokok teori Malthus.","distraktor":[{"opsi":"A","alasan":"Surplus berarti persediaan berlebih, kebalikan dari yang diramalkan Malthus. Harga pangan pada kondisi langka justru naik, bukan turun."},{"opsi":"C","alasan":"Pemerataan kesejahteraan tidak berhubungan langsung dengan selisih laju pertumbuhan penduduk dan pangan. Kelangkaan malah cenderung memperlebar jurang, karena yang berdaya beli rendah paling dulu kesulitan."},{"opsi":"D","alasan":"Ini justru sanggahan terhadap Malthus, bukan akibat dari teorinya. Anggapan bahwa produksi otomatis menyesuaikan mengabaikan keterbatasan lahan dan sumber daya yang menjadi dasar argumen Malthus."},{"opsi":"E","alasan":"Perekonomian yang stabil adalah kondisi seimbang, sedangkan yang sedang dibahas adalah akibat dari ketidakseimbangan. Opsi ini menjawab hal yang berlawanan dengan pertanyaannya."}]},"pembahasanTim":null,"blueprint":{"materi":"Konsep dasar ilmu ekonomi","subMateri":"Kelangkaan dan teori pertumbuhan penduduk Malthus","kompetensi":"Siswa mampu menyimpulkan akibat ketidakseimbangan antara laju pertumbuhan penduduk dan laju pertumbuhan alat pemuas kebutuhan berdasarkan teori Malthus.","levelKognitif":"C4","kesulitan":"mudah","tipeStimulus":"teks","konteks":"teori kependudukan Malthus","prasyarat":["Memahami pengertian kelangkaan","Membedakan pertumbuhan berlipat dan pertumbuhan bertambah tetap"]},"peringatan":[],"galat":[],"penilaian":null},{"id":"e3e7f57a-7edd-426d-a84d-735d067a2399","nomor":1,"subject":"Matematika","type":"SUB_QUESTIONS","soal":"Mipi memelihara seekor hewan jenis X dan dianjurkan untuk mendapatkan nutrisi harian tambahan zat A dan zat B. Tambahan nutrisi zat A setidaknya $20$ gram per hari dan zat B setidaknya $12$ gram per hari. Sebungkus pakan basah mengandung $5$ gram zat A dan $1$ gram zat B, sedangkan sebungkus pakan kering mengandung $2$ gram zat A dan $2$ gram zat B. Harga sebungkus pakan basah dan pakan kering berturut-turut adalah $\\text{Rp}10{.}000{,}00$ dan $\\text{Rp}8{.}000{,}00$.\nApabila Mipi ingin memberi nutrisi sesuai anjuran dengan biaya harian minimum, tentukan benar atau salah untuk setiap pernyataan berikut!","opsi":["Biaya harian minimum untuk memberikan nutrisi tambahan sesuai anjuran terjadi ketika membeli $2$ bungkus pakan basah dan $5$ bungkus pakan kering.","Biaya harian minimum untuk memberikan nutrisi tambahan sesuai anjuran adalah $\\text{Rp}60.000{,}00$.","Jika pada suatu hari Mipi ingin membeli $3$ bungkus pakan basah dan $6$ bungkus pakan kering, selisih biaya hari itu dan biaya minimum adalah $\\text{Rp}18{.}000{,}00$."],"labelOpsi":["Benar","Salah"],"media":[],"kunci":"1) Benar  2) Benar  3) Benar","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Ini soal program linear: mencari biaya terkecil yang tetap memenuhi semua syarat minimum. Sifat yang dipakai adalah nilai optimum fungsi biaya selalu jatuh di salah satu titik sudut daerah penyelesaian, sehingga cukup memeriksa titik-titik sudutnya saja.","langkah":["Misalkan $x$ = banyak bungkus pakan basah dan $y$ = banyak bungkus pakan kering.","Terjemahkan syaratnya menjadi pertidaksamaan. Zat A minimal $20$ gram: $5x + 2y \\ge 20$. Zat B minimal $12$ gram: $x + 2y \\ge 12$. Keduanya memakai tanda $\\ge$ karena soal menyebut 'setidaknya'.","Tulis fungsi biayanya: $B = 10.000x + 8.000y$, dan yang dicari adalah nilai terkecilnya.","Cari perpotongan kedua garis pembatas. Kurangkan $x + 2y = 12$ dari $5x + 2y = 20$, diperoleh $4x = 8$ sehingga $x = 2$. Substitusikan kembali: $2 + 2y = 12$, jadi $y = 5$. Titik sudut pertama $(2,5)$.","Cari titik sudut di sumbu. Untuk $x = 0$: dari $2y = 20$ didapat $y = 10$, dan syarat zat B ikut terpenuhi karena $0 + 2(10) = 20 \\ge 12$, jadi $(0,10)$ sah. Untuk $y = 0$: dari $x = 12$, syarat zat A terpenuhi karena $5(12) = 60 \\ge 20$, jadi $(12,0)$ sah. Titik $(4,0)$ tidak boleh dipakai karena zat B-nya hanya $4$ gram, masih kurang dari $12$.","Hitung biaya di setiap titik sudut. Di $(0,10)$: $8.000(10) = 80.000$. Di $(2,5)$: $10.000(2) + 8.000(5) = 20.000 + 40.000 = 60.000$. Di $(12,0)$: $10.000(12) = 120.000$. Yang terkecil adalah $60.000$ di titik $(2,5)$.","Uji pernyataan ketiga. Untuk $3$ bungkus basah dan $6$ bungkus kering: $10.000(3) + 8.000(6) = 30.000 + 48.000 = 78.000$. Selisihnya terhadap biaya minimum adalah $78.000 - 60.000 = 18.000$."],"kesimpulan":"Biaya harian terkecil tercapai saat membeli $2$ bungkus pakan basah dan $5$ bungkus pakan kering, yaitu $\\text{Rp}60.000{,}00$. Untuk pembelian $3$ dan $6$ bungkus, selisih biayanya terhadap biaya minimum adalah $\\text{Rp}18.000{,}00$. Ketiga pernyataan cocok dengan hasil hitungan, sehingga ketiganya bernilai Benar.","distraktor":[{"opsi":"Pernyataan 1","alasan":"Sering dinilai salah kalau titik $(0,10)$ dikira paling hemat karena hanya membeli satu jenis pakan yang harganya lebih murah per bungkus. Padahal totalnya $\\text{Rp}80.000{,}00$, lebih mahal daripada di titik $(2,5)$."},{"opsi":"Pernyataan 2","alasan":"Angka $\\text{Rp}80.000{,}00$ muncul kalau perhitungan berhenti di titik $(0,10)$, dan $\\text{Rp}120.000{,}00$ kalau berhenti di titik $(12,0)$. Keduanya memang titik sudut yang sah, tetapi bukan yang termurah. Kesalahan lain muncul kalau titik $(4,0)$ ikut dihitung padahal syarat zat B belum terpenuhi."},{"opsi":"Pernyataan 3","alasan":"Angka $\\text{Rp}78.000{,}00$ muncul kalau yang ditulis biaya harinya saja tanpa dikurangi biaya minimum. Angka $\\text{Rp}30.000{,}00$ muncul kalau yang dibandingkan hanya bagian pakan basahnya."}]},"pembahasanTim":null,"blueprint":{"materi":"Program linear","subMateri":"Nilai minimum fungsi objektif pada daerah penyelesaian","kompetensi":"Siswa mampu menyusun model matematika berupa sistem pertidaksamaan linear dua variabel dari masalah kontekstual, menentukan titik-titik sudut daerah penyelesaiannya, lalu menghitung nilai optimum fungsi objektif dan membandingkannya dengan skenario lain.","levelKognitif":"C4","kesulitan":"sulit","tipeStimulus":"kasus","konteks":"pembelian pakan hewan peliharaan","prasyarat":["Menyelesaikan sistem persamaan linear dua variabel","Menentukan daerah penyelesaian pertidaksamaan linear","Menghitung nilai fungsi objektif di titik sudut"]},"peringatan":["Semua pernyataan berkunci sama; pola begini mudah ditebak siswa tanpa memahami materi."],"galat":[],"penilaian":null},{"id":"349b02a7-3729-4c4e-8f2b-95601a0a25af","nomor":1,"subject":"Sejarah","type":"MULTIPLE_CHOICE","soal":"Perubahan dan keberlanjutan dalam sejarah terlihat pada masa transisi dari kerajaan Hindu-Buddha menjadi kerajaan Islam di Indonesia. Salah satu bentuk keberlanjutan tersebut adalah ….","opsi":["sistem pemerintahan kerajaan Islam sepenuhnya meniru model pemerintahan Eropa","struktur sosial masyarakat dihapus total dan diganti dengan sistem kasta baru","gelar raja tetap digunakan, tetapi disesuaikan dengan ajaran Islam seperti “sultan”","tradisi Hindu-Buddha tidak berpengaruh sama sekali dalam budaya kerajaan Islam","sistem perdagangan tidak lagi berperan penting dalam kehidupan masyarakat"],"labelOpsi":null,"media":[],"kunci":"C","keyakinan":"tinggi","catatanKeraguan":null,"pembahasan":{"konsep":"Dalam ilmu sejarah, perubahan berarti hal yang berbeda dari masa sebelumnya, sedangkan keberlanjutan berarti hal lama yang tetap dipakai meski zamannya sudah berganti. Soal ini menanyakan keberlanjutan, jadi yang dicari adalah unsur lama yang bertahan, bukan unsur yang hilang atau diganti.","langkah":["Perhatikan kata kunci pada perintahnya: 'bentuk keberlanjutan'. Artinya jawaban harus menunjukkan sesuatu dari masa Hindu-Buddha yang masih ada pada masa kerajaan Islam.","Singkirkan lebih dulu opsi yang justru menggambarkan pemutusan total, karena itu kebalikan dari keberlanjutan.","Periksa opsi yang tersisa terhadap fakta sejarah. Pada masa Hindu-Buddha, penguasa bergelar raja atau maharaja dan dianggap punya kedudukan istimewa. Pada masa Islam, kedudukan penguasa tunggal itu tetap ada, hanya gelarnya menyesuaikan menjadi sultan atau susuhunan.","Pastikan opsi itu memuat dua sisi sekaligus: ada yang bertahan (kedudukan raja sebagai penguasa tertinggi) dan ada yang menyesuaikan (gelarnya). Inilah gambaran khas perubahan yang berkelanjutan."],"kesimpulan":"Opsi C benar karena menunjukkan unsur lama yang tetap hidup, yaitu institusi raja, sekaligus penyesuaiannya terhadap ajaran baru lewat pemakaian gelar sultan. Proses Islamisasi di Nusantara memang berlangsung bertahap dan menyerap, bukan menghapus tatanan yang sudah ada.","distraktor":[{"opsi":"A","alasan":"Model pemerintahan Eropa baru masuk jauh kemudian lewat kolonialisme, bukan pada masa peralihan Hindu-Buddha ke Islam. Opsi ini juga tidak menjawab pertanyaan karena meniru model asing berarti perubahan, bukan keberlanjutan."},{"opsi":"B","alasan":"Frasa 'dihapus total' langsung bertentangan dengan konsep keberlanjutan. Selain itu sistem kasta tidak dikenal dalam ajaran Islam, sehingga 'kasta baru' tidak punya dasar sejarah."},{"opsi":"D","alasan":"Justru sebaliknya. Pengaruh Hindu-Buddha tetap terlihat pada budaya kerajaan Islam, misalnya pada arsitektur masjid beratap tumpang, tradisi sekaten, dan penggunaan gamelan. Opsi ini menyangkal keberlanjutan yang sedang ditanyakan."},{"opsi":"E","alasan":"Perdagangan justru makin penting pada masa kerajaan Islam, karena jalur dagang itulah yang membawa masuk Islam dan menjadi tulang punggung kerajaan pesisir seperti Demak, Aceh, dan Ternate."}]},"pembahasanTim":null,"blueprint":{"materi":"Konsep berpikir sejarah","subMateri":"Perubahan dan keberlanjutan pada masa Islamisasi Nusantara","kompetensi":"Siswa mampu membedakan unsur perubahan dan unsur keberlanjutan pada masa peralihan kerajaan Hindu-Buddha ke kerajaan Islam di Indonesia.","levelKognitif":"C4","kesulitan":"sedang","tipeStimulus":"tanpa stimulus","konteks":"peralihan kerajaan Hindu-Buddha ke Islam","prasyarat":["Memahami konsep perubahan dan keberlanjutan dalam sejarah","Mengetahui ciri pemerintahan kerajaan Hindu-Buddha dan kerajaan Islam"]},"peringatan":[],"galat":[],"penilaian":null}],"paket":[{"id":"p02:a31768e7-f29c-4f13-8e60-dd8bee8a5ede","paket":2,"slot":"a31768e7-f29c-4f13-8e60-dd8bee8a5ede","nomor":1,"subject":"Bahasa Indonesia","type":"MULTIPLE_CHOICE","soal":"Sabuk Hijau Pantai Utara Jawa yang Kian Menipis\nGaris pantai di sepanjang utara Jawa terus bergeser ke arah daratan. Badan Informasi Geospasial mencatat sebagian desa pesisir Demak kehilangan puluhan meter daratan setiap tahun, bahkan beberapa dukuh kini hanya bisa dijangkau dengan perahu. Warga yang dulu bertani padi beralih menjadi petambak, lalu perlahan meninggalkan kampungnya.\nPenyebabnya berlapis. Tambak udang yang dibuka besar-besaran sejak dekade 1990-an menyingkirkan hutan bakau yang selama ini meredam energi gelombang. Di saat bersamaan, pengambilan air tanah oleh industri membuat permukaan tanah turun beberapa sentimeter tiap tahun. Ketika dua hal itu bertemu dengan naiknya muka air laut, laju abrasi menjadi jauh lebih cepat daripada kemampuan pantai memulihkan diri.\nSejumlah kelompok warga kini menanam kembali bakau di jalur yang dulu ditebangi. Bibit ditanam rapat pada garis surut terendah, lalu dijaga sampai akar tunjangnya cukup kuat menahan lumpur. Cara ini tidak mengembalikan daratan yang telanjur hilang, tetapi memperlambat lajunya sambil memulihkan tempat pemijahan ikan.\n(Diadaptasi dari laporan lapangan Kompas, 2024)\nMakna istilah abrasi pada paragraf kedua bacaan tersebut adalah ….","opsi":["naiknya permukaan air laut akibat mencairnya es kutub","turunnya permukaan tanah karena air tanah diambil berlebihan","pengikisan daratan pantai oleh gelombang dan arus laut","pengendapan lumpur di muara yang mempersempit alur sungai","masuknya air laut ke sumur warga sehingga airnya menjadi asin"],"labelOpsi":null,"kunci":"C","konteks":"hilangnya daratan pesisir Demak","pembahasan":{"konsep":"Yang diuji adalah menentukan makna istilah dari konteksnya. Pada bacaan ini beberapa gejala pesisir disebut berdampingan, sehingga istilah yang ditanya harus dipisahkan dari gejala lain di sekitarnya.","langkah":["Temukan kalimat yang memuat istilahnya: 'Ketika dua hal itu bertemu dengan naiknya muka air laut, laju abrasi menjadi jauh lebih cepat daripada kemampuan pantai memulihkan diri.'","Perhatikan bahwa kalimat itu menyebut naiknya muka air laut sebagai hal yang berbeda dari abrasi. Jadi abrasi bukan kenaikan muka air laut, melainkan akibat yang dipercepat olehnya.","Kaitkan dengan kalimat sebelumnya. Hutan bakau disebut berfungsi 'meredam energi gelombang'. Ketika peredam itu hilang, gelombang menghantam daratan secara langsung.","Hubungkan dengan paragraf pertama yang menyebut daratan berkurang puluhan meter tiap tahun. Peristiwa yang cocok adalah terkikisnya daratan pantai oleh gelombang dan arus."],"kesimpulan":"Opsi C benar karena menyebut prosesnya (pengikisan daratan pantai) sekaligus pelakunya (gelombang dan arus laut), dan itulah yang menjelaskan mengapa garis pantai terus mundur.","distraktor":[{"opsi":"A","alasan":"Kenaikan muka air laut memang disebut, tetapi bacaan menempatkannya sebagai faktor yang mempercepat abrasi, bukan sebagai abrasi itu sendiri. Menjawab ini berarti menyamakan penyebab dengan peristiwanya."},{"opsi":"B","alasan":"Ini penjelasan untuk penurunan muka tanah akibat pengambilan air tanah, yang di bacaan disebut sebagai faktor terpisah. Jebakan yang menggoda karena kalimatnya berdekatan."},{"opsi":"D","alasan":"Pengendapan lumpur adalah sedimentasi, yaitu kebalikan dari pengikisan. Kalau ini yang terjadi, daratan justru bertambah, bukan berkurang."},{"opsi":"E","alasan":"Masuknya air laut ke sumur disebut intrusi air laut. Gejala ini sering menyertai kerusakan pesisir, tetapi tidak dibahas di bacaan dan tidak menjelaskan mundurnya garis pantai."}]},"verifikasi":"Kunci diperiksa dengan memastikan opsi C satu-satunya yang menjelaskan berkurangnya daratan, sedangkan opsi A, B, dan E menamai gejala pesisir lain yang berbeda.","blueprint":{"materi":"Membaca dan memahami teks informasi","subMateri":"Makna istilah berdasarkan konteks","kompetensi":"Siswa mampu menentukan makna sebuah istilah serapan berdasarkan konteks kalimat dan hubungan sebab-akibat di dalam bacaan.","levelKognitif":"C3","kesulitan":"sedang","tipeStimulus":"teks","konteks":"lahan gambut Amazon dan perubahan iklim","prasyarat":["Mengenali hubungan sebab-akibat antarkalimat","Memahami pembentukan kata serapan berawalan de-"]},"kemiripan":{"terhadap":"asli:a31768e7-f29c-4f13-8e60-dd8bee8a5ede","cosine":0.07,"jaccard":0},"peringatan":[],"galat":[],"asal":{"soal":"Perubahan Iklim, Bagaimana Lahan Gambut Amazon Kini Berhenti Menyerap Karbon?\nSebuah lahan gambut di Amazon, Peru, yang biasanya menyerap karbon dalam jumlah besar, kini berubah fungsi. Lahan gambut tersebut berubah fungsi menjadi netral karbon. Berdasarkan studi yang dilakukan oleh Jeffrey Wood sebagai biometeorolog dari University of Missouri, pada tahun 2018 dan 2019, lahan gambut yang terdapat di Amazon berfungsi sebagai penyerap karbon yang kuat. Namun, pada 2022, fungsi itu berubah menjadi netral karbon yang membuat daya serapnya menurun. Anehnya, perubahan ini tidak disertai tanda-tanda gangguan manusia, seperti lahan gambut dikeringkan atau pohon yang ditebang secara ilegal. Tahun itu juga bukan merupakan musim kering yang ekstrem.\nSetelah dilakukan penelitian, menurut Wood, ada dua faktor utama yang menyebabkan perubahan tersebut. Pertama, periode berkepanjangan tanpa awan dan intensitas sinar matahari yang tinggi membatasi fotosintesis tanaman sehingga menghambat pertumbuhan dan daya serap karbonnya. Kedua, penurunan muka air tanah menyebabkan bagian atas gambut lebih terbuka terhadap udara sehingga lebih banyak oksigen masuk dan mempercepat dekomposisi oleh bakteri. Akibatnya, karbondioksida dan metana dilepaskan dalam jumlah lebih besar dari biasanya.\nMeski perubahan tersebut terjadi tanpa gangguan manusia secara langsung, bukan berarti bahwa manusia tidak memengaruhinya sama sekali. Di kawasan Amazon, terdapat permukiman hasil dari deforestasi. Hal tersebut menyebabkan perubahan pola cuaca lokal yang berdampak pada perubahan iklim jangka panjang yang memungkinkan fungsi lahan gambut berubah.\n(Diadaptasi dari https://nationalgeographic.grid.id/read/134276161/perubahan-iklim-bagaimana-lahan-gambut-amazon-kini-berhenti-menyerap-karbon)\nMakna istilah deforestasi pada paragraf terakhir bacaan tersebut adalah ….","opsi":["penebangan pohon secara ilegal","proses pengeringan lahan gambut secara alami","proses perubahan lahan untuk membuat permukiman","penebangan hutan yang dilakukan untuk alih fungsi lahan","pembalakan liar yang dilakukan untuk merusak lahan gambut"],"nomor":1},"penilaian":null}],"laporanVerifikasi":{"cakupan":{"soalAsli":300,"terpecahkan":5,"hasilRegenerate":1},"duplikasi":{"diperiksa":301,"temuan":[]},"validasi":{"total":6,"bergalat":[],"catatanTerbanyak":{"Semua pernyataan berkunci sama":1}},"paket":{"2":{"jumlahSoal":1,"temuan":[]}}}}</script>
+<script>/**
+ * Mesin anti-duplikasi.
+ *
+ * Satu ukuran kemiripan saja mudah dikelabui: parafrase lolos dari pencocokan kata,
+ * sedangkan soal matematika yang cuma ganti nama orang lolos dari pencocokan makna.
+ * Karena itu setiap soal dinilai lewat lima sudut sekaligus, dan cukup satu sudut
+ * yang melewati ambang untuk menolak soal.
+ */
+
+/**
+ * Berkas ini sengaja tidak mengimpor apa pun: salinannya dikirim apa adanya ke
+ * peramban oleh perintah `snapshot`, supaya pemeriksaan kemiripan di halaman web
+ * memakai kode yang sama persis dengan yang dipakai di mesin lokal.
+ */
+const DEFAULT_THRESHOLDS = {
+  wordJaccard: 0.25,
+  tfidfCosine: 0.6,
+  choiceOverlap: 0.4,
+  charShingle: 0.3,
+  entityOverlap: 0.5,
+};
+
+const STOPWORDS = new Set(
+  `yang di ke dari dan atau untuk pada dengan adalah ialah akan telah sudah dapat bisa
+   itu ini tersebut sebagai oleh karena jika maka agar supaya sehingga tetapi namun
+   dalam atas bawah antara para suatu sebuah seorang seekor banyak lebih paling sangat
+   tidak bukan belum juga hanya saja pun lah kah nya se ter ber me di ku mu
+   berikut manakah apakah mengapa bagaimana kapan dimana siapa berapa
+   soal jawaban pernyataan pilihan benar salah sesuai tepat berdasarkan bacaan teks
+   the of a an is are was were to in on for and or with that this it as by be
+   nilai hasil jumlah besar kecil`
+    .split(/\s+/)
+    .filter(Boolean),
+);
+
+/** Buang LaTeX, tanda baca, dan angka; sisakan kata dasar untuk perbandingan makna. */
+function normalizeText(input) {
+  return String(input || "")
+    .toLowerCase()
+    .replace(/\$[^$]*\$/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function tokenize(input, { keepStopwords = false } = {}) {
+  const words = normalizeText(input).split(" ").filter(Boolean);
+  return keepStopwords ? words : words.filter((w) => w.length > 2 && !STOPWORDS.has(w));
+}
+
+function ngrams(tokens, n) {
+  const out = new Set();
+  for (let i = 0; i + n <= tokens.length; i++) out.add(tokens.slice(i, i + n).join(" "));
+  return out;
+}
+
+/** Shingle karakter menangkap parafrase ringan yang lolos dari n-gram kata. */
+function charShingles(text, k = 5) {
+  const s = normalizeText(text).replace(/\s+/g, " ");
+  const out = new Set();
+  for (let i = 0; i + k <= s.length; i++) out.add(s.slice(i, i + k));
+  return out;
+}
+
+function jaccard(a, b) {
+  if (a.size === 0 || b.size === 0) return 0;
+  let inter = 0;
+  const [small, large] = a.size <= b.size ? [a, b] : [b, a];
+  for (const v of small) if (large.has(v)) inter++;
+  return inter / (a.size + b.size - inter);
+}
+
+/**
+ * Sidik jari numerik: multiset angka dalam soal.
+ * Soal matematika yang hanya berganti nama tokoh akan punya sidik jari identik.
+ */
+function numericFingerprint(text) {
+  const nums = String(text || "").match(/\d[\d.,]*/g) || [];
+  return nums
+    .map((n) => n.replace(/[.,]$/, "").replace(/[.,](?=\d{3}\b)/g, ""))
+    .filter((n) => n.length > 0)
+    .sort()
+    .join("|");
+}
+
+/** Entitas = token berhuruf kapital di tengah kalimat (nama orang, tempat, lembaga). */
+function entitySet(text) {
+  const out = new Set();
+  const raw = String(text || "").replace(/\$[^$]*\$/g, " ");
+  for (const m of raw.matchAll(/(?<![.!?]\s)\b([A-Z][a-zA-Z]{2,})\b/g)) {
+    const w = m[1].toLowerCase();
+    if (!STOPWORDS.has(w)) out.add(w);
+  }
+  return out;
+}
+
+function hash32(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+const MINHASH_PERMS = 64;
+const PERM_SEEDS = Array.from({ length: MINHASH_PERMS }, (_, i) => hash32(`perm-${i}`));
+
+/** Tanda tangan MinHash — dipakai LSH untuk menyaring kandidat sebelum skoring penuh. */
+function minhash(shingleSet) {
+  const sig = new Array(MINHASH_PERMS).fill(0xffffffff);
+  for (const sh of shingleSet) {
+    const h = hash32(sh);
+    for (let i = 0; i < MINHASH_PERMS; i++) {
+      const v = (h ^ PERM_SEEDS[i]) >>> 0;
+      if (v < sig[i]) sig[i] = v;
+    }
+  }
+  return sig;
+}
+
+/** Bangun profil sekali per soal; dipakai berulang saat pembandingan. */
+function buildProfile(item) {
+  const text = [item.text ?? "", ...(item.choices ?? [])].join("\n");
+  const tokens = tokenize(text);
+  const shingles = charShingles(text);
+  return {
+    id: item.id,
+    subject: item.subject ?? null,
+    slot: item.slot ?? null,
+    text,
+    tokens,
+    tokenSet: new Set(tokens),
+    tri: ngrams(tokens, 3),
+    bi: ngrams(tokens, 2),
+    shingles,
+    signature: minhash(shingles),
+    numeric: numericFingerprint(text),
+    entities: entitySet([item.text ?? "", ...(item.choices ?? [])].join("\n")),
+    choiceSet: new Set((item.choices ?? []).map((c) => normalizeText(c)).filter(Boolean)),
+  };
+}
+
+function cosineTfIdf(a, b, idf) {
+  const tf = (tokens) => {
+    const m = new Map();
+    for (const t of tokens) m.set(t, (m.get(t) || 0) + 1);
+    return m;
+  };
+  const ta = tf(a.tokens);
+  const tb = tf(b.tokens);
+  let dot = 0;
+  let na = 0;
+  let nb = 0;
+  for (const [t, c] of ta) {
+    const w = c * (idf.get(t) ?? 1);
+    na += w * w;
+    const cb = tb.get(t);
+    if (cb !== undefined) dot += w * (cb * (idf.get(t) ?? 1));
+  }
+  for (const [t, c] of tb) {
+    const w = c * (idf.get(t) ?? 1);
+    nb += w * w;
+  }
+  if (na === 0 || nb === 0) return 0;
+  return dot / (Math.sqrt(na) * Math.sqrt(nb));
+}
+
+/** Indeks korpus + LSH. Menampung soal asli dan seluruh soal yang sudah dihasilkan. */
+class Corpus {
+  constructor({ bands = 16 } = {}) {
+    this.profiles = [];
+    this.byId = new Map();
+    this.bands = bands;
+    this.rowsPerBand = MINHASH_PERMS / bands;
+    this.buckets = new Map();
+    this.df = new Map();
+    this._idf = null;
+  }
+
+  get size() {
+    return this.profiles.length;
+  }
+
+  add(item) {
+    const p = item.tokens ? item : buildProfile(item);
+    if (this.byId.has(p.id)) return p;
+    this.profiles.push(p);
+    this.byId.set(p.id, p);
+    for (const t of new Set(p.tokens)) this.df.set(t, (this.df.get(t) || 0) + 1);
+    this._idf = null;
+    for (const key of this._bandKeys(p.signature)) {
+      let arr = this.buckets.get(key);
+      if (!arr) this.buckets.set(key, (arr = []));
+      arr.push(p);
+    }
+    return p;
+  }
+
+  addAll(items) {
+    for (const it of items) this.add(it);
+    return this;
+  }
+
+  _bandKeys(sig) {
+    const keys = [];
+    for (let b = 0; b < this.bands; b++) {
+      const slice = sig.slice(b * this.rowsPerBand, (b + 1) * this.rowsPerBand);
+      keys.push(`${b}:${hash32(slice.join(","))}`);
+    }
+    return keys;
+  }
+
+  get idf() {
+    if (this._idf) return this._idf;
+    const n = Math.max(1, this.profiles.length);
+    this._idf = new Map();
+    for (const [t, d] of this.df) this._idf.set(t, Math.log((n + 1) / (d + 1)) + 1);
+    return this._idf;
+  }
+
+  /** Kandidat dari LSH; jauh lebih murah daripada membandingkan ke seluruh korpus. */
+  candidates(profile, { sameSubjectOnly = false } = {}) {
+    const seen = new Set();
+    const out = [];
+    for (const key of this._bandKeys(profile.signature)) {
+      for (const p of this.buckets.get(key) ?? []) {
+        if (p.id === profile.id || seen.has(p.id)) continue;
+        if (sameSubjectOnly && profile.subject && p.subject && p.subject !== profile.subject) continue;
+        seen.add(p.id);
+        out.push(p);
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Nilai satu soal terhadap korpus.
+   * Mengembalikan kecocokan terburuk beserta alasan penolakan (bila ada).
+   */
+  score(item, { thresholds = DEFAULT_THRESHOLDS, extraCandidates = [] } = {}) {
+    const p = item.tokens ? item : buildProfile(item);
+    const pool = new Map();
+    for (const c of this.candidates(p)) pool.set(c.id, c);
+    // Soal satu slot selalu dibandingkan penuh: di sinilah duplikasi paling mungkin muncul.
+    if (p.slot != null) {
+      for (const q of this.profiles) if (q.slot === p.slot && q.id !== p.id) pool.set(q.id, q);
+    }
+    for (const c of extraCandidates) {
+      const cp = c.tokens ? c : buildProfile(c);
+      if (cp.id !== p.id) pool.set(cp.id, cp);
+    }
+
+    const idf = this.idf;
+    let worst = null;
+
+    for (const c of pool.values()) {
+      const metrics = {
+        wordJaccard: jaccard(p.tri, c.tri),
+        bigramJaccard: jaccard(p.bi, c.bi),
+        charShingle: jaccard(p.shingles, c.shingles),
+        tfidfCosine: cosineTfIdf(p, c, idf),
+        choiceOverlap: jaccard(p.choiceSet, c.choiceSet),
+        entityOverlap: jaccard(p.entities, c.entities),
+        sameNumbers: p.numeric.length > 0 && p.numeric === c.numeric,
+      };
+
+      const reasons = [];
+      if (metrics.wordJaccard > thresholds.wordJaccard)
+        reasons.push(`kesamaan urutan kata ${(metrics.wordJaccard * 100).toFixed(0)}%`);
+      if (metrics.tfidfCosine > thresholds.tfidfCosine)
+        reasons.push(`kemiripan topik ${(metrics.tfidfCosine * 100).toFixed(0)}%`);
+      if (metrics.charShingle > thresholds.charShingle)
+        reasons.push(`kemiripan huruf ${(metrics.charShingle * 100).toFixed(0)}%`);
+      if (metrics.choiceOverlap > thresholds.choiceOverlap)
+        reasons.push(`opsi jawaban beririsan ${(metrics.choiceOverlap * 100).toFixed(0)}%`);
+      // Angka identik saja belum tentu jiplakan — baru masalah bila topiknya juga dekat.
+      if (metrics.sameNumbers && metrics.tfidfCosine > 0.35)
+        reasons.push("seluruh angka pada soal identik");
+      if (
+        metrics.entityOverlap > thresholds.entityOverlap &&
+        metrics.tfidfCosine > 0.4 &&
+        p.entities.size >= 2
+      )
+        reasons.push(`memakai nama/tempat yang sama (${(metrics.entityOverlap * 100).toFixed(0)}%)`);
+
+      const severity = Math.max(
+        metrics.wordJaccard / thresholds.wordJaccard,
+        metrics.tfidfCosine / thresholds.tfidfCosine,
+        metrics.charShingle / thresholds.charShingle,
+        metrics.choiceOverlap / thresholds.choiceOverlap,
+      );
+
+      if (!worst || severity > worst.severity) {
+        worst = { severity, against: c.id, againstSlot: c.slot ?? null, metrics, reasons };
+      }
+    }
+
+    return {
+      ok: !worst || worst.reasons.length === 0,
+      compared: pool.size,
+      worst,
+      reasons: worst?.reasons ?? [],
+    };
+  }
+}
+
+/**
+ * Pemindaian menyeluruh: bandingkan semua soal terhadap semua soal.
+ * Dipakai perintah `verify` sebagai jaring pengaman terakhir setelah generate.
+ */
+function crossCheck(items, { thresholds = DEFAULT_THRESHOLDS } = {}) {
+  const corpus = new Corpus();
+  const profiles = items.map((i) => buildProfile(i));
+  for (const p of profiles) corpus.add(p);
+
+  const findings = [];
+  const seenPairs = new Set();
+  for (const p of profiles) {
+    const res = corpus.score(p, { thresholds });
+    if (!res.ok) {
+      const pair = [p.id, res.worst.against].sort().join("::");
+      if (seenPairs.has(pair)) continue;
+      seenPairs.add(pair);
+      findings.push({
+        id: p.id,
+        slot: p.slot,
+        duplikatDengan: res.worst.against,
+        alasan: res.worst.reasons,
+        metrik: res.worst.metrics,
+      });
+    }
+  }
+  return { total: profiles.length, findings };
+}
+
+window.SIM = { Corpus, buildProfile, DEFAULT_THRESHOLDS };
+</script>
 <script>
 const S = { tab:'bandingkan', data:null, mode:'server', buta:false,
             f:{ subject:'', paket:'', cari:'', hanya:'' }, lokal:{} };
@@ -294,6 +646,137 @@ function renderPaket(){
   }).join('') + (list.length>300?'<div class="empty">Menampilkan 300 dari '+list.length+' soal. Persempit saringan untuk melihat sisanya.</div>':'');
 }
 
+/* ── Tab Buat Soal ─────────────────────────────────────────────────────────
+   Generator per permintaan. Batasnya disengaja: satu sampai tiga soal sekali
+   klik. Pekerjaan borongan 3.000 soal tetap dijalankan dari mesin sendiri,
+   karena butuh berjam-jam dan hasil antaranya harus tersimpan.
+   Soal yang dihasilkan langsung diadu dengan seluruh korpus yang ada di
+   halaman ini, memakai mesin anti-duplikasi yang sama dengan versi lokal. */
+
+let korpus = null;
+function korpusHalaman(){
+  if(korpus || !window.SIM) return korpus;
+  korpus = new window.SIM.Corpus();
+  S.data.bandingkan.forEach(q=>korpus.add(window.SIM.buildProfile(
+    {id:'asli:'+q.id, slot:q.id, subject:q.subject, text:q.soal, choices:q.opsi})));
+  S.data.paket.forEach(g=>korpus.add(window.SIM.buildProfile(
+    {id:g.id, slot:g.slot, subject:g.subject, text:g.soal, choices:g.opsi})));
+  return korpus;
+}
+
+function renderBuat(){
+  const list=S.data.bandingkan;
+  if(!list.length) return '<div class="empty">Belum ada soal yang punya kisi-kisi. Jalankan tahap solve dulu.</div>';
+
+  const opsiSlot=list.map(q=>'<option value="'+esc(q.id)+'">'+esc(q.subject)+' · soal '+q.nomor+
+    ' — '+esc((q.blueprint&&q.blueprint.subMateri)||'')+'</option>').join('');
+
+  return '<section class="card"><h3>Buat soal baru dari kisi-kisi</h3>'
+    + '<p class="metric">Pilih satu soal acuan. Soal baru akan mengukur kompetensi yang sama '
+    + 'dengan konteks, angka, dan opsi yang seluruhnya berbeda, lalu langsung diperiksa '
+    + 'terhadap '+(list.length+S.data.paket.length)+' soal yang sudah ada di halaman ini.</p>'
+    + '<div class="form" style="margin-top:.8rem">'
+    +   '<label>Soal acuan<select id="bSlot">'+opsiSlot+'</select></label>'
+    +   '<label>Jumlah<select id="bJumlah"><option>1</option><option>2</option><option>3</option></select></label>'
+    +   '<button class="primary" id="bGo">Buat soal</button>'
+    + '</div>'
+    + '<div class="status" id="bStatus"></div>'
+    + '</section><div id="bHasil"></div>';
+}
+
+function kartuHasil(v, cek, idx){
+  const opsi=(v.opsi||[]).map((o,j)=>{
+    const isSub=Array.isArray(v.kunci);
+    if(isSub && v.labelOpsi) return '<li><b>'+esc(v.kunci[j]||'?')+'</b> — '+esc(o)+'</li>';
+    const huruf='ABCDE'[j];
+    return '<li class="'+(String(v.kunci).toUpperCase().includes(huruf)?'benar':'')+'">'+esc(o)+'</li>';
+  }).join('');
+
+  const lolos=cek.ok;
+  const pct=cek.worst?Math.round(cek.worst.metrics.tfidfCosine*100):0;
+
+  return '<section class="card">'
+    + '<h3>Soal baru '+(idx+1)+' '
+    + (lolos?'<span class="tag ok">lolos penyaring</span>'
+            :'<span class="tag bad">ditolak — terlalu mirip</span>')
+    + (v.konteks?'<span class="tag">'+esc(v.konteks)+'</span>':'')+'</h3>'
+    + (!lolos?'<p class="status err">'+esc(cek.reasons.join('; '))+' (mirip dengan '+esc(cek.worst?cek.worst.against:'?')+')</p>':'')
+    + '<div class="metric">Kemiripan tertinggi: '+pct+'%<div class="bar"><i style="width:'+Math.min(100,pct)+'%"></i></div></div>'
+    + '<div class="soal">'+esc(v.soal)+'</div>'
+    + '<ol class="opsi" type="A">'+opsi+'</ol>'
+    + '<div class="kunci">Kunci: '+esc(Array.isArray(v.kunci)?v.kunci.join(', '):v.kunci)+'</div>'
+    + pembHtml(v.pembahasan)
+    + (v.verifikasi?'<p class="metric">Verifikasi penulis: '+esc(v.verifikasi)+'</p>':'')
+    + '<div class="score"><button class="tools" data-salin="'+idx+'">Salin JSON</button>'
+    +   '<span class="metric">Simpan ke bank soal lewat data/manual/inbox lalu jalankan: node src/cli.mjs import</span></div>'
+    + '</section>';
+}
+
+let hasilTerakhir=[];
+
+async function jalankanBuat(){
+  const slotId=document.getElementById('bSlot').value;
+  const jumlah=Number(document.getElementById('bJumlah').value)||1;
+  const st=document.getElementById('bStatus');
+  const go=document.getElementById('bGo');
+  const q=S.data.bandingkan.find(x=>x.id===slotId);
+  if(!q) return;
+
+  go.disabled=true;
+  st.className='status';
+  st.innerHTML='<span class="spin"></span> Menyusun '+jumlah+' soal baru. Ini bisa satu sampai tiga menit — jangan tutup halaman.';
+  document.getElementById('bHasil').innerHTML='';
+
+  const hindari=S.data.paket.filter(g=>g.slot===slotId).map(g=>g.konteks).filter(Boolean);
+  if(q.blueprint&&q.blueprint.konteks) hindari.push(q.blueprint.konteks);
+
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({slot:q.id,subject:q.subject,type:q.type,soalAcuan:q.soal,
+        opsiAcuan:q.opsi,labelOpsi:q.labelOpsi,blueprint:q.blueprint,
+        hindariKonteks:hindari,jumlah})});
+
+    if(r.status===404){
+      st.className='status err';
+      st.textContent='Fungsi /api/generate tidak ada. Ini versi statis tanpa backend — '
+        +'deploy folder web/ ke Vercel agar tab ini berfungsi.';
+      return;
+    }
+    const data=await r.json();
+    if(!data.ok){ st.className='status err'; st.textContent=data.error||'Gagal.'; return; }
+
+    hasilTerakhir=data.varian||[];
+    const c=korpusHalaman();
+    const kartu=hasilTerakhir.map((v,i)=>{
+      let cek={ok:true,reasons:[],worst:null};
+      if(c){
+        cek=c.score(window.SIM.buildProfile(
+          {id:'baru:'+i,slot:slotId,subject:q.subject,text:v.soal,choices:v.opsi}),
+          {thresholds:window.SIM.DEFAULT_THRESHOLDS});
+      }
+      return kartuHasil(v,cek,i);
+    }).join('');
+
+    const lolos=hasilTerakhir.length;
+    st.className='status ok';
+    st.textContent=lolos+' soal dihasilkan memakai '+(data.model||'model')+'. '
+      +'Token keluar '+(data.pemakaian?data.pemakaian.keluar.toLocaleString('id-ID'):'?')+'.';
+    document.getElementById('bHasil').innerHTML=kartu;
+
+    document.querySelectorAll('[data-salin]').forEach(b=>{
+      b.onclick=()=>{
+        const v=hasilTerakhir[Number(b.dataset.salin)];
+        const payload={varian:[{...v,slot:slotId,paket:1}]};
+        navigator.clipboard.writeText(JSON.stringify(payload,null,2))
+          .then(()=>{b.textContent='tersalin';setTimeout(()=>b.textContent='Salin JSON',1200);});
+      };
+    });
+  }catch(e){
+    st.className='status err';
+    st.textContent='Gagal menghubungi /api/generate: '+e.message;
+  }finally{ go.disabled=false; }
+}
+
 function rekapPenilaian(){
   return S.data.bandingkan.map(x=>({it:x,p:penilaianOf(x)})).filter(r=>r.p&&r.p.pemenang);
 }
@@ -387,9 +870,12 @@ function render(){
   renderBanner();
   const f=document.getElementById('filters');
   f.innerHTML=renderFilters();
-  f.style.display=S.tab==='ringkasan'?'none':'flex';
+  f.style.display=(S.tab==='ringkasan'||S.tab==='buat')?'none':'flex';
   document.getElementById('isi').innerHTML =
-    S.tab==='bandingkan'?renderBandingkan():S.tab==='paket'?renderPaket():renderRingkasan();
+    S.tab==='bandingkan'?renderBandingkan()
+    :S.tab==='paket'?renderPaket()
+    :S.tab==='buat'?renderBuat()
+    :renderRingkasan();
   wire();
 }
 
@@ -438,6 +924,8 @@ function wire(){
   });
   const unduh=document.getElementById('unduhCsv');
   if(unduh) unduh.onclick=unduhCsv;
+  const go=document.getElementById('bGo');
+  if(go) go.onclick=jalankanBuat;
 }
 
 document.querySelectorAll('nav button').forEach(b=>{

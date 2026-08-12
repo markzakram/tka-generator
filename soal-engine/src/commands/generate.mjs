@@ -214,6 +214,7 @@ async function runApi(jobs, genStore, sourceQuestions, generated) {
                 text: record.soal,
                 choices: record.opsi,
               }),
+              { thresholds: config.thresholds },
             );
 
             if (!skor.ok) {

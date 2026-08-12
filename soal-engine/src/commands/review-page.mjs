@@ -87,6 +87,17 @@ a{color:var(--blue)}
 .tools{display:flex;gap:.5rem;align-items:center;margin-left:auto}
 .tools button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:6px;
   padding:.3rem .7rem;cursor:pointer;font:600 .8rem system-ui}
+.primary{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:.5rem 1.1rem;
+  cursor:pointer;font:600 .88rem system-ui}
+.primary:disabled{opacity:.55;cursor:progress}
+.form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+.form label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--muted)}
+.form select,.form input{min-width:150px}
+.status{margin:.8rem 0 0;font-size:.86rem}
+.status.err{color:var(--bad)} .status.ok{color:var(--ok)}
+.spin{display:inline-block;width:.8em;height:.8em;border:2px solid var(--line);
+  border-top-color:var(--navy);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <header>
   <h1 id="judul">Peninjau Soal &amp; Pembahasan</h1>
@@ -94,6 +105,7 @@ a{color:var(--blue)}
   <nav>
     <button data-tab="bandingkan" class="on">Bandingkan</button>
     <button data-tab="paket">Paket</button>
+    <button data-tab="buat">Buat Soal</button>
     <button data-tab="ringkasan">Ringkasan</button>
   </nav>
 </header>
@@ -103,6 +115,7 @@ a{color:var(--blue)}
   <div id="isi"><div class="empty">Memuat…</div></div>
 </main>
 <script id="snapshot-data" type="application/json">__SNAPSHOT_DATA__</script>
+<script>/*__SIMILARITY__*/</script>
 <script>
 const S = { tab:'bandingkan', data:null, mode:'server', buta:false,
             f:{ subject:'', paket:'', cari:'', hanya:'' }, lokal:{} };
@@ -308,6 +321,137 @@ function renderPaket(){
   }).join('') + (list.length>300?'<div class="empty">Menampilkan 300 dari '+list.length+' soal. Persempit saringan untuk melihat sisanya.</div>':'');
 }
 
+/* ── Tab Buat Soal ─────────────────────────────────────────────────────────
+   Generator per permintaan. Batasnya disengaja: satu sampai tiga soal sekali
+   klik. Pekerjaan borongan 3.000 soal tetap dijalankan dari mesin sendiri,
+   karena butuh berjam-jam dan hasil antaranya harus tersimpan.
+   Soal yang dihasilkan langsung diadu dengan seluruh korpus yang ada di
+   halaman ini, memakai mesin anti-duplikasi yang sama dengan versi lokal. */
+
+let korpus = null;
+function korpusHalaman(){
+  if(korpus || !window.SIM) return korpus;
+  korpus = new window.SIM.Corpus();
+  S.data.bandingkan.forEach(q=>korpus.add(window.SIM.buildProfile(
+    {id:'asli:'+q.id, slot:q.id, subject:q.subject, text:q.soal, choices:q.opsi})));
+  S.data.paket.forEach(g=>korpus.add(window.SIM.buildProfile(
+    {id:g.id, slot:g.slot, subject:g.subject, text:g.soal, choices:g.opsi})));
+  return korpus;
+}
+
+function renderBuat(){
+  const list=S.data.bandingkan;
+  if(!list.length) return '<div class="empty">Belum ada soal yang punya kisi-kisi. Jalankan tahap solve dulu.</div>';
+
+  const opsiSlot=list.map(q=>'<option value="'+esc(q.id)+'">'+esc(q.subject)+' · soal '+q.nomor+
+    ' — '+esc((q.blueprint&&q.blueprint.subMateri)||'')+'</option>').join('');
+
+  return '<section class="card"><h3>Buat soal baru dari kisi-kisi</h3>'
+    + '<p class="metric">Pilih satu soal acuan. Soal baru akan mengukur kompetensi yang sama '
+    + 'dengan konteks, angka, dan opsi yang seluruhnya berbeda, lalu langsung diperiksa '
+    + 'terhadap '+(list.length+S.data.paket.length)+' soal yang sudah ada di halaman ini.</p>'
+    + '<div class="form" style="margin-top:.8rem">'
+    +   '<label>Soal acuan<select id="bSlot">'+opsiSlot+'</select></label>'
+    +   '<label>Jumlah<select id="bJumlah"><option>1</option><option>2</option><option>3</option></select></label>'
+    +   '<button class="primary" id="bGo">Buat soal</button>'
+    + '</div>'
+    + '<div class="status" id="bStatus"></div>'
+    + '</section><div id="bHasil"></div>';
+}
+
+function kartuHasil(v, cek, idx){
+  const opsi=(v.opsi||[]).map((o,j)=>{
+    const isSub=Array.isArray(v.kunci);
+    if(isSub && v.labelOpsi) return '<li><b>'+esc(v.kunci[j]||'?')+'</b> — '+esc(o)+'</li>';
+    const huruf='ABCDE'[j];
+    return '<li class="'+(String(v.kunci).toUpperCase().includes(huruf)?'benar':'')+'">'+esc(o)+'</li>';
+  }).join('');
+
+  const lolos=cek.ok;
+  const pct=cek.worst?Math.round(cek.worst.metrics.tfidfCosine*100):0;
+
+  return '<section class="card">'
+    + '<h3>Soal baru '+(idx+1)+' '
+    + (lolos?'<span class="tag ok">lolos penyaring</span>'
+            :'<span class="tag bad">ditolak — terlalu mirip</span>')
+    + (v.konteks?'<span class="tag">'+esc(v.konteks)+'</span>':'')+'</h3>'
+    + (!lolos?'<p class="status err">'+esc(cek.reasons.join('; '))+' (mirip dengan '+esc(cek.worst?cek.worst.against:'?')+')</p>':'')
+    + '<div class="metric">Kemiripan tertinggi: '+pct+'%<div class="bar"><i style="width:'+Math.min(100,pct)+'%"></i></div></div>'
+    + '<div class="soal">'+esc(v.soal)+'</div>'
+    + '<ol class="opsi" type="A">'+opsi+'</ol>'
+    + '<div class="kunci">Kunci: '+esc(Array.isArray(v.kunci)?v.kunci.join(', '):v.kunci)+'</div>'
+    + pembHtml(v.pembahasan)
+    + (v.verifikasi?'<p class="metric">Verifikasi penulis: '+esc(v.verifikasi)+'</p>':'')
+    + '<div class="score"><button class="tools" data-salin="'+idx+'">Salin JSON</button>'
+    +   '<span class="metric">Simpan ke bank soal lewat data/manual/inbox lalu jalankan: node src/cli.mjs import</span></div>'
+    + '</section>';
+}
+
+let hasilTerakhir=[];
+
+async function jalankanBuat(){
+  const slotId=document.getElementById('bSlot').value;
+  const jumlah=Number(document.getElementById('bJumlah').value)||1;
+  const st=document.getElementById('bStatus');
+  const go=document.getElementById('bGo');
+  const q=S.data.bandingkan.find(x=>x.id===slotId);
+  if(!q) return;
+
+  go.disabled=true;
+  st.className='status';
+  st.innerHTML='<span class="spin"></span> Menyusun '+jumlah+' soal baru. Ini bisa satu sampai tiga menit — jangan tutup halaman.';
+  document.getElementById('bHasil').innerHTML='';
+
+  const hindari=S.data.paket.filter(g=>g.slot===slotId).map(g=>g.konteks).filter(Boolean);
+  if(q.blueprint&&q.blueprint.konteks) hindari.push(q.blueprint.konteks);
+
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({slot:q.id,subject:q.subject,type:q.type,soalAcuan:q.soal,
+        opsiAcuan:q.opsi,labelOpsi:q.labelOpsi,blueprint:q.blueprint,
+        hindariKonteks:hindari,jumlah})});
+
+    if(r.status===404){
+      st.className='status err';
+      st.textContent='Fungsi /api/generate tidak ada. Ini versi statis tanpa backend — '
+        +'deploy folder web/ ke Vercel agar tab ini berfungsi.';
+      return;
+    }
+    const data=await r.json();
+    if(!data.ok){ st.className='status err'; st.textContent=data.error||'Gagal.'; return; }
+
+    hasilTerakhir=data.varian||[];
+    const c=korpusHalaman();
+    const kartu=hasilTerakhir.map((v,i)=>{
+      let cek={ok:true,reasons:[],worst:null};
+      if(c){
+        cek=c.score(window.SIM.buildProfile(
+          {id:'baru:'+i,slot:slotId,subject:q.subject,text:v.soal,choices:v.opsi}),
+          {thresholds:window.SIM.DEFAULT_THRESHOLDS});
+      }
+      return kartuHasil(v,cek,i);
+    }).join('');
+
+    const lolos=hasilTerakhir.length;
+    st.className='status ok';
+    st.textContent=lolos+' soal dihasilkan memakai '+(data.model||'model')+'. '
+      +'Token keluar '+(data.pemakaian?data.pemakaian.keluar.toLocaleString('id-ID'):'?')+'.';
+    document.getElementById('bHasil').innerHTML=kartu;
+
+    document.querySelectorAll('[data-salin]').forEach(b=>{
+      b.onclick=()=>{
+        const v=hasilTerakhir[Number(b.dataset.salin)];
+        const payload={varian:[{...v,slot:slotId,paket:1}]};
+        navigator.clipboard.writeText(JSON.stringify(payload,null,2))
+          .then(()=>{b.textContent='tersalin';setTimeout(()=>b.textContent='Salin JSON',1200);});
+      };
+    });
+  }catch(e){
+    st.className='status err';
+    st.textContent='Gagal menghubungi /api/generate: '+e.message;
+  }finally{ go.disabled=false; }
+}
+
 function rekapPenilaian(){
   return S.data.bandingkan.map(x=>({it:x,p:penilaianOf(x)})).filter(r=>r.p&&r.p.pemenang);
 }
@@ -401,9 +545,12 @@ function render(){
   renderBanner();
   const f=document.getElementById('filters');
   f.innerHTML=renderFilters();
-  f.style.display=S.tab==='ringkasan'?'none':'flex';
+  f.style.display=(S.tab==='ringkasan'||S.tab==='buat')?'none':'flex';
   document.getElementById('isi').innerHTML =
-    S.tab==='bandingkan'?renderBandingkan():S.tab==='paket'?renderPaket():renderRingkasan();
+    S.tab==='bandingkan'?renderBandingkan()
+    :S.tab==='paket'?renderPaket()
+    :S.tab==='buat'?renderBuat()
+    :renderRingkasan();
   wire();
 }
 
@@ -452,6 +599,8 @@ function wire(){
   });
   const unduh=document.getElementById('unduhCsv');
   if(unduh) unduh.onclick=unduhCsv;
+  const go=document.getElementById('bGo');
+  if(go) go.onclick=jalankanBuat;
 }
 
 document.querySelectorAll('nav button').forEach(b=>{

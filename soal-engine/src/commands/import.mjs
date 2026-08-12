@@ -179,7 +179,7 @@ export async function importInbox({ force = false, keep = false } = {}) {
           text: rec.soal,
           choices: rec.opsi,
         });
-        const skor = corpus.score(profile);
+        const skor = corpus.score(profile, { thresholds: config.thresholds });
         if (!skor.ok) {
           laporan.ditolak.push({ id, sebab: "duplikat", detail: skor.reasons.join("; "), mirip: skor.worst?.against });
           continue;

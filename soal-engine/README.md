@@ -198,17 +198,35 @@ mana yang buatan AI, dan penilaiannya sulit dipertahankan kalau dipertanyakan.
 
 ---
 
-## Membagikan ke tim lewat GitHub + Vercel
-
-Yang bisa dideploy adalah **peninjaunya**, bukan mesin pemroduksinya.
+## Deploy ke Vercel
 
 | Bagian | Vercel? | Alasan |
 |---|---|---|
-| Peninjau web (Bandingkan / Paket / Ringkasan) | Ya | Situs statis biasa |
-| `solve`, `generate` | Tidak | Satu panggilan Opus 5 bisa memakan menit; 300–3.000 panggilan berarti berjam-jam. Fungsi serverless dibatasi puluhan detik sampai beberapa menit, dan sistem berkasnya tidak menyimpan apa pun antarpermintaan — hasil `.jsonl` yang bisa disambung itu justru akan hilang |
-| `import`, `verify`, `export` | Tidak perlu | Semuanya kerja lokal atas berkas di mesin Anda |
+| Peninjau (Bandingkan / Paket / Ringkasan) | Ya | Halaman statis |
+| **Buat Soal** — generate 1–3 soal sekali klik | Ya | Satu permintaan, satu jawaban; pas untuk fungsi serverless |
+| `generate` borongan 3.000 soal | Tidak | Butuh berjam-jam dan hasil antaranya harus tersimpan. Fungsi serverless dibatasi waktu dan tidak menyimpan apa pun antarpermintaan — justru `.jsonl` yang bisa disambung itu yang hilang |
+| `solve`, `import`, `verify`, `export` | Tidak perlu | Kerja lokal atas berkas di mesin Anda |
 
-Jadi alurnya: **produksi di mesin sendiri, hasilnya dibekukan lalu dibagikan.**
+Jadi: **produksi massal di mesin sendiri, peninjauan dan generate satuan di web.**
+
+### Tab "Buat Soal"
+
+Pilih satu soal acuan, tekan tombol, dan `/api/generate` menulis soal baru dari
+kisi-kisinya. Hasilnya langsung diadu dengan seluruh soal yang ada di halaman
+itu — memakai berkas `similarity.mjs` yang sama persis dengan versi lokal,
+disalin ke halaman saat `snapshot`, bukan versi tiruan yang bisa menyimpang.
+Soal yang lolos bisa disalin sebagai JSON, ditaruh di `data/manual/inbox/`,
+lalu masuk ke bank soal lewat `node src/cli.mjs import`.
+
+Agar tab ini berfungsi, tambahkan di Vercel → Settings → Environment Variables:
+
+```
+ANTHROPIC_API_KEY = sk-ant-...
+```
+
+Tanpa itu halaman tetap jalan; tombolnya menolak dengan pesan yang menjelaskan
+apa yang kurang. Opsional: `SOAL_MODEL` (bawaan `claude-opus-5`) dan
+`SOAL_EFFORT` (bawaan `high` — turunkan ke `medium` bila fungsinya kehabisan waktu).
 
 ### 1. Bekukan jadi berkas mandiri
 
@@ -234,7 +252,7 @@ Penilaian tersimpan di peramban tiap penilai lalu diunduh sebagai CSV. Ini bukan
 kekurangan: penilaian yang saling independen justru lebih layak dipakai sebagai
 bukti dalam adu pembahasan. CSV dari beberapa penilai tinggal digabung.
 
-### 2. Deploy — cara tercepat, tanpa GitHub
+### 2. Deploy — dari folder web/, bukan dari GitHub
 
 ```bash
 npm i -g vercel
@@ -242,38 +260,52 @@ cd web
 vercel deploy --prod
 ```
 
-Karena satu berkas dan tanpa build, ini cara paling sedikit yang bisa salah.
-Tidak ada Root Directory yang perlu disetel, tidak ada `.gitignore` yang ikut
-campur, dan naskah soal tidak pernah menyentuh GitHub.
+Saat Vercel bertanya proyek mana, **buat proyek baru** — jangan pilih proyek
+yang sudah ada milik repo lain.
 
-**Nyalakan Deployment Protection di Vercel** (Settings → Deployment Protection)
-sebelum membagikan tautannya. Tanpa itu, siapa pun yang menebak URL-nya bisa
-membaca seluruh bank soal beserta kuncinya. `robots.txt` dan header
-`X-Robots-Tag: noindex` sudah disertakan, tetapi itu hanya menahan mesin
-pencari — bukan pengaman akses.
+Ini cara yang paling sedikit bisa salah: folder `web/` sudah menjadi akar
+proyeknya, jadi tidak ada Root Directory yang perlu disetel, tidak ada
+`.gitignore` yang ikut campur, dan naskah soal tidak pernah menyentuh GitHub.
 
-### 3. Kalau tetap ingin lewat GitHub
+Lalu tambahkan `ANTHROPIC_API_KEY` di Settings → Environment Variables, dan
+deploy ulang agar tab "Buat Soal" hidup.
 
-Gunakan **repositori baru yang privat**, jangan menumpang repo proyek lain.
-Isi snapshot adalah naskah soal, kunci jawaban, dan pembahasan — aset komersial
-Pahamify.
+**Nyalakan Deployment Protection** (Settings → Deployment Protection) sebelum
+membagikan tautannya. Tanpa itu, siapa pun yang menebak URL-nya bisa membaca
+seluruh bank soal beserta kuncinya. `robots.txt` dan header `X-Robots-Tag:
+noindex` sudah disertakan, tetapi itu hanya menahan mesin pencari — bukan
+pengaman akses.
+
+### 3. GitHub: repo isinya kode saja
+
+`.gitignore` di akar repo menahan yang tidak boleh ikut: profil Chrome 260 MB
+berisi cookie dan status login (`session/`), berkas `.env`, seluruh bank soal
+(`working/`, `output/`, `outputs/`, `tmp/`, `soal-engine/data/`,
+`soal-engine/out/`), **dan `soal-engine/web/index.html`** — berkas terakhir itu
+memuat naskah soal, kunci, dan pembahasan di dalamnya sejak `snapshot` menanam
+datanya.
+
+Artinya repo aman dipublikkan, tetapi **auto-deploy dari GitHub tidak akan
+berfungsi** karena `index.html` tidak ada di sana. Deploy tetap lewat cara
+nomor 2.
+
+Kalau Anda memang ingin naskah soal ikut ke repo — dan repo-nya privat —
+hapus baris `soal-engine/web/index.html` dari `.gitignore`, lalu:
 
 ```bash
-git remote -v                # pastikan menunjuk repo yang benar sebelum apa pun
-git status --short           # pastikan tak ada session/, .env, atau berkas soal
+git add -f soal-engine/web/index.html
 ```
 
-`.gitignore` di akar repo sudah menahan yang tidak boleh ikut: profil Chrome
-260 MB berisi cookie dan status login (`session/`), berkas `.env`, serta seluruh
-bank soal (`working/`, `output/`, `outputs/`, `tmp/`, `soal-engine/data/`,
-`soal-engine/out/`).
+Baru setelah itu auto-deploy dari GitHub bisa dipakai, dengan **Root Directory
+disetel ke `soal-engine/web`**. Tanpa setelan itu Vercel melayani akar repo yang
+tidak punya `index.html`, dan hasilnya 404.
 
-Di Vercel, **setel Root Directory ke `soal-engine/web`** — tanpa itu Vercel
-melayani akar repo yang tidak punya `index.html`, dan hasilnya 404.
+Sebelum push apa pun:
 
-Karena `web/index.html` kini memuat naskah soal di dalamnya, berkas itu ikut
-ter-push. Lakukan hanya bila repo-nya privat dan akan tetap privat. Bila tidak,
-pakai cara nomor 2.
+```bash
+git remote -v        # pastikan menunjuk repo yang benar, bukan proyek lain
+git status --short   # pastikan tak ada session/, .env, atau berkas soal
+```
 
 ### 4. Memperbarui
 

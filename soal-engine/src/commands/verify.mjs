@@ -50,7 +50,7 @@ export async function verify({ write = true } = {}) {
   ];
 
   console.log(`\n── Pemeriksaan duplikasi (${items.length} soal, semua lawan semua) ──`);
-  const dup = crossCheck(items);
+  const dup = crossCheck(items, { thresholds: config.thresholds });
   // Kemiripan antar sesama soal asli bukan urusan kita — itu bawaan bank soal.
   const findings = dup.findings.filter(
     (f) => !(String(f.id).startsWith("asli:") && String(f.duplikatDengan).startsWith("asli:")),

@@ -7,7 +7,18 @@
  * yang melewati ambang untuk menolak soal.
  */
 
-import { config } from "../config.mjs";
+/**
+ * Berkas ini sengaja tidak mengimpor apa pun: salinannya dikirim apa adanya ke
+ * peramban oleh perintah `snapshot`, supaya pemeriksaan kemiripan di halaman web
+ * memakai kode yang sama persis dengan yang dipakai di mesin lokal.
+ */
+export const DEFAULT_THRESHOLDS = {
+  wordJaccard: 0.25,
+  tfidfCosine: 0.6,
+  choiceOverlap: 0.4,
+  charShingle: 0.3,
+  entityOverlap: 0.5,
+};
 
 const STOPWORDS = new Set(
   `yang di ke dari dan atau untuk pada dengan adalah ialah akan telah sudah dapat bisa
@@ -229,7 +240,7 @@ export class Corpus {
    * Nilai satu soal terhadap korpus.
    * Mengembalikan kecocokan terburuk beserta alasan penolakan (bila ada).
    */
-  score(item, { thresholds = config.thresholds, extraCandidates = [] } = {}) {
+  score(item, { thresholds = DEFAULT_THRESHOLDS, extraCandidates = [] } = {}) {
     const p = item.tokens ? item : buildProfile(item);
     const pool = new Map();
     for (const c of this.candidates(p)) pool.set(c.id, c);
@@ -300,7 +311,7 @@ export class Corpus {
  * Pemindaian menyeluruh: bandingkan semua soal terhadap semua soal.
  * Dipakai perintah `verify` sebagai jaring pengaman terakhir setelah generate.
  */
-export function crossCheck(items, { thresholds = config.thresholds } = {}) {
+export function crossCheck(items, { thresholds = DEFAULT_THRESHOLDS } = {}) {
   const corpus = new Corpus();
   const profiles = items.map((i) => buildProfile(i));
   for (const p of profiles) corpus.add(p);

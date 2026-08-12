@@ -19,10 +19,18 @@ tmp/
 soal-engine/data/
 soal-engine/out/
 soal-engine/web/data/
+soal-engine/web/node_modules/
 
-# Tetap sertakan contoh berformat kosong bila suatu saat dibuat,
-# supaya orang lain tahu bentuk datanya tanpa melihat isi soalnya.
-!soal-engine/web/data/.gitkeep
+# CATATAN: soal-engine/web/index.html SENGAJA tidak ditahan.
+#
+# Berkas itu memuat naskah soal, kunci jawaban, dan pembahasan di dalamnya
+# (hasil `snapshot` yang menanam datanya), dan harus ada di repo agar
+# auto-deploy Vercel dari GitHub berfungsi.
+#
+# Ukurannya ikut tumbuh: ~50 KB untuk 5 soal, belasan MB setelah 300 + 3.000 soal.
+# Bila repo ini suatu saat harus bersih dari naskah soal, aktifkan baris berikut
+# lalu deploy lewat `vercel deploy --prod` dari folder web/:
+# soal-engine/web/index.html
 
 # ── Lain-lain ─────────────────────────────────────────────────────────────
 .DS_Store
