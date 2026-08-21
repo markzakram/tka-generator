@@ -22,6 +22,20 @@ import { garisWaktu } from "../../gambar/ips.mjs";
 /* ── Organisasi pergerakan nasional ──────────────────────────────────────── */
 const ORGANISASI = [
   {
+    nama: "Tri Koro Dharmo",
+    tahun: 1915,
+    peran:
+      "menjadi perkumpulan pemuda pertama yang menumbuhkan kebiasaan berorganisasi di kalangan pelajar, dan kelak berganti nama menjadi Jong Java",
+    tokoh: "Satiman Wirjosandjojo",
+  },
+  {
+    nama: "Kongres Pemuda II",
+    tahun: 1928,
+    peran:
+      "melahirkan Sumpah Pemuda yang menyatukan ikrar satu tanah air, satu bangsa, dan satu bahasa",
+    tokoh: "Soegondo Djojopoespito sebagai ketua",
+  },
+  {
     nama: "Budi Utomo",
     tahun: 1908,
     peran: "menjadi organisasi modern pertama yang menghimpun kaum terpelajar untuk memajukan pendidikan dan kebudayaan",
@@ -74,6 +88,20 @@ const ORGANISASI = [
 /* ── Kebijakan ekonomi masa Demokrasi Liberal dan setelahnya ─────────────── */
 const KEBIJAKAN_EKONOMI = [
   {
+    nama: "Pinjaman Nasional",
+    tahun: 1946,
+    peran:
+      "menghimpun dana dari rakyat sendiri untuk membiayai pemerintahan republik yang baru berdiri",
+    tokoh: "Menteri Keuangan Sjafruddin Prawiranegara",
+  },
+  {
+    nama: "Sanering",
+    tahun: 1959,
+    peran:
+      "memangkas nilai uang kertas pecahan besar untuk menekan peredaran uang dan menahan inflasi",
+    tokoh: "Kabinet Djuanda",
+  },
+  {
     nama: "Gunting Syafruddin",
     tahun: 1950,
     peran: "mengurangi jumlah uang beredar dengan memotong nilai uang kertas agar inflasi tertekan",
@@ -113,6 +141,38 @@ const KEBIJAKAN_EKONOMI = [
 
 /* ── Peristiwa sekitar proklamasi ────────────────────────────────────────── */
 const SEKITAR_PROKLAMASI = [
+  {
+    nama: "Pertempuran Ambarawa",
+    tahun: 1945,
+    peran:
+      "memaksa pasukan Sekutu mundur dari Ambarawa dan mengangkat nama Soedirman sebagai panglima",
+    tokoh: "Kolonel Soedirman",
+  },
+  {
+    nama: "Bandung Lautan Api",
+    tahun: 1946,
+    peran:
+      "membumihanguskan Bandung selatan agar kotanya tidak dapat dipakai Sekutu sebagai markas",
+    tokoh: "para pejuang Bandung bersama Mohammad Toha",
+  },
+  {
+    nama: "Perjanjian Roem-Royen",
+    tahun: 1949,
+    peran:
+    /* Uraiannya sengaja TIDAK menyebut "Konferensi Meja Bundar", meski itulah
+       lanjutannya. Nama itu adalah entri lain pada kelompok yang sama, dan
+       penelusur memetakan opsi ke entri lewat nama — sehingga opsi ini akan
+       terbaca sebagai entri yang keliru. */
+      "membuka jalan bagi kembalinya pemerintah republik ke Yogyakarta dan bagi perundingan penyerahan kedaulatan",
+    tokoh: "Mohammad Roem dan Herman van Roijen",
+  },
+  {
+    nama: "Serangan Umum 1 Maret",
+    tahun: 1949,
+    peran:
+      "membuktikan kepada dunia bahwa Tentara Nasional Indonesia dan republiknya masih ada",
+    tokoh: "Letnan Kolonel Soeharto dan Sri Sultan Hamengkubuwono IX",
+  },
   {
     nama: "Sidang pertama BPUPKI",
     tahun: 1945,
@@ -224,6 +284,13 @@ const KONSEP_SEJARAH = [
 /* ── Kebijakan pemerintah kolonial ───────────────────────────────────────── */
 const KEBIJAKAN_KOLONIAL = [
   {
+    nama: "Pembubaran VOC",
+    tahun: 1799,
+    peran:
+      "mengakhiri kongsi dagang yang lumpuh oleh utang dan korupsi, lalu mengalihkan Nusantara ke tangan pemerintah Belanda",
+    tokoh: "pemerintah Kerajaan Belanda",
+  },
+  {
     nama: "Sistem Tanam Paksa",
     tahun: 1830,
     peran: "mewajibkan petani menanam komoditas ekspor pada sebagian tanahnya untuk mengisi kas negeri Belanda",
@@ -264,6 +331,27 @@ const KEBIJAKAN_KOLONIAL = [
 /* ── Perlawanan daerah terhadap kolonialisme ─────────────────────────────── */
 const PERLAWANAN = [
   {
+    nama: "Penyerangan Sultan Agung ke Batavia",
+    tahun: 1628,
+    peran:
+      "menantang kedudukan VOC di Jawa lewat serangan besar dari Mataram ke Batavia",
+    tokoh: "Sultan Agung Hanyakrakusuma",
+  },
+  {
+    nama: "Perlawanan Sultan Hasanuddin",
+    tahun: 1666,
+    peran:
+      "menentang monopoli dagang VOC di perairan timur hingga berakhir pada Perjanjian Bongaya",
+    tokoh: "Sultan Hasanuddin dari Gowa",
+  },
+  {
+    nama: "Perang Jagaraga",
+    tahun: 1848,
+    peran:
+      "mempertahankan hak tawan karang Bali dari tuntutan Belanda melalui perlawanan di benteng Jagaraga",
+    tokoh: "I Gusti Ketut Jelantik",
+  },
+  {
     nama: "Perang Diponegoro",
     tahun: 1825,
     peran: "menjadi perlawanan terbesar di Jawa yang menguras kas pemerintah kolonial hingga mendorong lahirnya Tanam Paksa",
@@ -303,6 +391,20 @@ const PERLAWANAN = [
 
 /* ── Peristiwa masa Orde Baru hingga Reformasi ───────────────────────────── */
 const ORDE_BARU_REFORMASI = [
+  {
+    nama: "Sidang Istimewa MPR",
+    tahun: 1998,
+    peran:
+      "menetapkan agenda reformasi dan mempercepat penyelenggaraan pemilihan umum",
+    tokoh: "Majelis Permusyawaratan Rakyat",
+  },
+  {
+    nama: "Pemilihan umum multipartai",
+    tahun: 1999,
+    peran:
+      "menjadi pemilu pertama era reformasi yang diikuti puluhan partai secara bebas",
+    tokoh: "Komisi Pemilihan Umum",
+  },
   {
     nama: "Surat Perintah Sebelas Maret",
     tahun: 1966,
@@ -464,6 +566,13 @@ const PRAAKSARA = [
 
 /* ── Politik luar negeri dan perjuangan wilayah ──────────────────────────── */
 const POLITIK_LUAR = [
+  {
+    nama: "Indonesia keluar dari PBB",
+    tahun: 1965,
+    peran:
+      "memutus keanggotaan sebagai protes atas terpilihnya Malaysia menjadi anggota Dewan Keamanan",
+    tokoh: "Presiden Soekarno",
+  },
   {
     nama: "Konferensi Asia-Afrika",
     tahun: 1955,
@@ -796,7 +905,70 @@ function kapital(s) {
   return String(s).charAt(0).toUpperCase() + String(s).slice(1);
 }
 
-export const SEJARAH = [peranPeristiwa, konsepSejarah, kronologiMajemuk, tokohBenarSalah];
+/* ── Penggerak sebuah peristiwa atau organisasi ──────────────────────────── */
+/**
+ * Menanyakan SIAPA yang menggerakkan, bukan APA perannya.
+ *
+ * Famili ini lahir dari pengukuran, bukan dari ide: Sejarah pilihan ganda
+ * ternyata slot tersempit di seluruh cetak biru — hanya sanggup lima paket,
+ * sebab kapasitasnya sama dengan banyaknya entri kurasi dan tiap entri baru
+ * dipakai sekali saja. Menanyakan sisi lain dari entri yang sama melipatkan
+ * persediaannya tanpa menambah satu baris data pun.
+ *
+ * Yang ditanyakan pun berbeda kemampuannya: mengenali peran menuntut siswa
+ * memahami akibat sebuah peristiwa, sedangkan mengenali penggeraknya menuntut
+ * ingatan atas pelakunya. Keduanya lazim pada soal sejarah.
+ */
+export const tokohPeristiwa = {
+  id: "sej-tokoh-peristiwa",
+  subject: "Sejarah",
+  materi: "Sejarah Indonesia",
+  subMateri: "Tokoh penggerak peristiwa dan organisasi",
+  kompetensi:
+    "Siswa mampu mengenali tokoh atau pihak yang menggerakkan sebuah organisasi pergerakan, kebijakan, atau peristiwa penting.",
+  levelKognitif: "C1",
+  kesulitan: "mudah",
+  tipeStimulus: "kasus",
+  berbasisKurasi: true,
+  prasyarat: ["Tokoh pergerakan nasional", "Peristiwa penting sejarah Indonesia"],
+
+  sample(rng) {
+    const k = rng.pick(PERISTIWA);
+    const p = pilihKunci(rng, k.data);
+    if (!p) return null;
+
+    /* Dua entri boleh saja digerakkan pihak yang sama — misalnya beberapa
+       kebijakan kolonial sama-sama "pemerintah Kerajaan Belanda". Bila itu
+       terjadi, soalnya punya dua jawaban benar dan harus dibatalkan. */
+    const semuaTokoh = [p.kunci.tokoh, ...p.lain.map((d) => d.tokoh)];
+    if (new Set(semuaTokoh).size !== semuaTokoh.length) return null;
+
+    return {
+      soal:
+        `${p.kunci.nama} pada tahun ${p.kunci.tahun} berperan ${p.kunci.peran}. ` +
+        `Siapa yang menggerakkannya?`,
+      jawaban: { teks: `${kapital(p.kunci.tokoh)}.` },
+      distraktor: p.lain.map((d) => ({
+        teks: `${kapital(d.tokoh)}.`,
+        alasan: `Keliru. Nama itu terkait dengan ${d.nama} (${d.tahun}), bukan dengan ${p.kunci.nama}.`,
+      })),
+      pembahasan: {
+        konsep: `Pada ${k.topik.toLowerCase()}, tiap peristiwa punya penggeraknya sendiri. Nama-nama yang muncul pada pilihan jawaban umumnya sezaman, sehingga yang membedakan bukan zamannya melainkan peristiwa mana yang ia gerakkan.`,
+        langkah: [
+          `Kenali peristiwanya dari batang soal: ${p.kunci.nama}, tahun ${p.kunci.tahun}.`,
+          `Ingat sumbangan pokoknya: ${p.kunci.peran}.`,
+          `Kaitkan dengan penggeraknya: ${p.kunci.tokoh}.`,
+          `Sisihkan nama lain yang menggerakkan peristiwa berbeda: ${p.lain.map((d) => `${d.tokoh} pada ${d.nama}`).join("; ")}.`,
+        ],
+        kesimpulan: `${p.kunci.nama} digerakkan oleh ${p.kunci.tokoh}.`,
+      },
+      konteks: `${k.id} tokoh ${p.kunci.nama}`,
+      verifikasi: `Ditelusuri ke data sejarah: nama pada kunci disalin langsung dari entri "${p.kunci.nama}" tahun ${p.kunci.tahun}.`,
+    };
+  },
+};
+
+export const SEJARAH = [peranPeristiwa, tokohPeristiwa, konsepSejarah, kronologiMajemuk, tokohBenarSalah];
 
 /** Diekspor agar penguji dapat menelusuri kunci ke datanya. */
 export const DATA_SEJARAH = [...PERISTIWA, ...KONSEP];

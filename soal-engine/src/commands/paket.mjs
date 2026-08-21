@@ -183,6 +183,10 @@ export async function buatPaket({
   let dilewati = 0;
   const siapTulis = [];
   const audit = [];
+  /* Nomor paket yang benar-benar utuh, dan paket pertama yang gagal beserta
+     sebabnya. Keduanya dipakai untuk memutuskan apa yang boleh ditulis. */
+  const paketUtuh = [];
+  let gagalPada = null;
 
   for (let p = 1; p <= paket; p++) {
     const paketLama = adaSebelumnya.filter((s) => Number(s.paket) === p);
@@ -206,28 +210,76 @@ export async function buatPaket({
     const cek = auditIsiPaket(cb, soal);
     audit.push({ paket: p, ...cek, sumber: "baru" });
     if (kurangPaket.length || !cek.ok) {
-      const sebab = [...cek.masalah, ...kurangPaket.map((k) => `${k.subject}/${NAMA_TIPE[k.tipe]} kurang ${k.butuh - k.dapat}`)];
-      throw new Error(
-        `Paket ${p} dibatalkan sebelum disimpan karena belum tepat ${cb.totalSoal} soal: ${sebab.join("; ")}`,
-      );
+      /* Paket ini DIBUANG, tetapi paket-paket sebelumnya yang sudah utuh tetap
+         disimpan. Semula seluruh permintaan dibatalkan begitu satu paket
+         kurang — meminta sepuluh paket lalu mendapat NOL, padahal lima di
+         antaranya sudah lengkap dan sah.
+         Jaminan yang benar-benar penting tidak berubah: tidak pernah ada
+         paket separuh yang tersimpan. Yang dilonggarkan hanya keharusan
+         seluruh permintaan berhasil bersamaan.
+         Penyusunan dihentikan di sini, sebab kekurangan berarti persediaan
+         varian sudah habis — paket berikutnya pasti kurang juga. */
+      gagalPada = {
+        paket: p,
+        sebab: [
+          ...cek.masalah,
+          ...kurangPaket.map((k) => `${k.subject}/${NAMA_TIPE[k.tipe]} kurang ${k.butuh - k.dapat}`),
+        ],
+      };
+      break;
     }
 
     const dicap = soal.map((s) => ({ ...s, createdAt: new Date().toISOString() }));
     siapTulis.push(...dicap);
     dibuat += dicap.length;
+    paketUtuh.push(p);
     process.stdout.write(`\r  paket ${p}/${paket} — ${dibuat} soal dibuat   `);
   }
 
-  /* Commit dilakukan sekali, setelah SEMUA paket lolos audit. Dengan --force,
-     bank lama baru dihapus pada titik ini sehingga kegagalan di tengah proses
-     tidak meninggalkan berkas kosong atau paket separuh. */
-  if (force) store.replaceAll([...dipertahankan, ...siapTulis]);
-  else store.appendAll(siapTulis);
+  /* Commit sekali, memuat hanya paket yang lolos audit utuh.
+     Dengan --force, paket dalam rentang yang TIDAK SEMPAT disusun ulang harus
+     dikembalikan apa adanya. Tanpa itu, permintaan sepuluh paket yang berhenti
+     di paket enam akan menghapus paket 6–10 lama padahal tidak ada gantinya —
+     kehilangan data karena penyusunan berhenti lebih awal. */
+  if (force) {
+    const disusunUlang = new Set(paketUtuh);
+    const belumTersentuh = gagalPada
+      ? seluruhSebelumnya.filter((s) => dalamRentang(s) && !disusunUlang.has(Number(s.paket)))
+      : [];
+    store.replaceAll([...dipertahankan, ...belumTersentuh, ...siapTulis]);
+    if (belumTersentuh.length) {
+      console.log(`\n  ${belumTersentuh.length} soal pada paket yang tidak sempat disusun ulang dipertahankan apa adanya.`);
+    }
+  } else {
+    store.appendAll(siapTulis);
+  }
 
   const detik = ((Date.now() - t0) / 1000).toFixed(1);
   console.log(`\n\nSelesai dalam ${detik} detik. Biaya API: US$0,00`);
   console.log(`  Soal baru dibuat: ${dibuat}. Soal lengkap yang dilewati: ${dilewati}.`);
   console.log(`  Total siap pakai: ${dibuat + dilewati} dari ${cb.totalSoal * paket} yang diminta cetak biru.`);
+
+  /* Kegagalan dilaporkan sebagai kekurangan yang terukur, bukan sebagai
+     kecelakaan. Yang perlu diketahui pemakainya ada tiga: berapa paket yang
+     benar-benar bisa dipakai, di mana persediaannya habis, dan apa yang harus
+     ditambah agar sisanya tercapai. */
+  if (gagalPada) {
+    const utuh = paketUtuh.length + audit.filter((a) => a.sumber === "tersimpan").length;
+    console.log(`\n── Persediaan varian habis di paket ${gagalPada.paket} ──\n`);
+    console.log(`  ${utuh} paket utuh tersimpan dan siap dipakai.`);
+    console.log(`  Paket ${gagalPada.paket} sampai ${paket} TIDAK dibuat.\n`);
+    console.log(`  Yang kurang pada paket ${gagalPada.paket}:`);
+    for (const s of gagalPada.sebab) console.log(`    ${s}`);
+    console.log(
+      `\n  Slot yang kehabisan itulah batasnya. Untuk mengetahui berapa paket yang\n` +
+        `  sanggup dibuat dan famili mana penghambatnya, jalankan:\n` +
+        `    node tools/kapasitas-paket.mjs\n` +
+        `  Menambah kapasitas berarti menambah famili atau data kurasi pada slot itu,\n` +
+        `  bukan melonggarkan penyaring kemiripan.`,
+    );
+    // Permintaan tidak terpenuhi seutuhnya; tandai agar skrip pemanggil tahu.
+    process.exitCode = 4;
+  }
   if (force && dipertahankan.length) {
     console.log(`  ${dipertahankan.length} soal di luar paket 1–${paket} tetap dipertahankan.`);
   }

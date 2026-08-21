@@ -31,18 +31,47 @@ function json(res, kode, data) {
   res.end(body);
 }
 
-function bacaBody(req, batas = 20e6) {
+/**
+ * Baca badan permintaan JSON.
+ *
+ * Tiga hal yang dahulu keliru di sini, dan ketiganya baru terasa pada
+ * permintaan besar:
+ *
+ *  1. Batasnya 20 MB, sedangkan sepuluh paket berisi 3.000 soal beserta
+ *     spesifikasi gambarnya berukuran 22,5 MB. Unduhan sepuluh paket —
+ *     tepat jumlah yang dituju cetak biru — selalu ditolak.
+ *
+ *  2. Potongan digabung sebagai UNTAIAN: `raw += c`. Tiap potongan diubah ke
+ *     teks sendiri-sendiri, sehingga aksara berbilang bita yang terbelah di
+ *     batas potongan menjadi rusak. Pada naskah berisi ₂, ⁻, °, dan – itu
+ *     bukan kemungkinan melainkan kepastian, hanya soal ukuran. Potongannya
+ *     kini dikumpulkan sebagai bita dan baru disatukan di akhir.
+ *
+ *  3. Ketika batasnya terlampaui, sambungannya langsung diputus. Peramban
+ *     hanya melihat "fetch failed" tanpa sebab. Kini alasannya dikirim lebih
+ *     dahulu sebagai jawaban 413 yang terbaca.
+ */
+function bacaBody(req, res, batas = 64e6) {
   return new Promise((resolve, reject) => {
-    let raw = "";
+    const potongan = [];
+    let panjang = 0;
     req.on("data", (c) => {
-      raw += c;
-      if (raw.length > batas) {
+      panjang += c.length;
+      if (panjang > batas) {
+        const pesan = `Permintaan terlalu besar (lebih dari ${Math.round(batas / 1e6)} MB). Kurangi jumlah paket atau batasi cakupannya.`;
+        if (res && !res.headersSent) {
+          res.writeHead(413, { "content-type": "application/json; charset=utf-8" });
+          res.end(JSON.stringify({ ok: false, error: pesan }));
+        }
         req.destroy();
-        reject(new Error("Permintaan terlalu besar."));
+        reject(new Error(pesan));
+        return;
       }
+      potongan.push(c);
     });
     req.on("end", () => {
       try {
+        const raw = Buffer.concat(potongan).toString("utf8");
         resolve(raw ? JSON.parse(raw) : {});
       } catch (e) {
         reject(e);
@@ -118,7 +147,7 @@ export async function studio({ port = 5174 } = {}) {
           perPaket = 12,
           famili = [],
           ikutCetakBiru = false,
-        } = await bacaBody(req);
+        } = await bacaBody(req, res);
 
         // Mode cetak biru memakai penyusun yang sama dengan perintah `paket`,
         // jadi hasil di layar dan hasil di terminal tidak bisa berbeda.
@@ -179,7 +208,7 @@ export async function studio({ port = 5174 } = {}) {
           pisah = "gabung",
           saring = {},
           seed = "",
-        } = await bacaBody(req);
+        } = await bacaBody(req, res);
         if (!soal.length) return json(res, 400, { ok: false, error: "Tidak ada soal." });
 
         const kelompok = rencanaUnduhan(soal, { pisah, saring });

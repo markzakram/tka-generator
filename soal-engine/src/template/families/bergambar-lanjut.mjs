@@ -347,6 +347,17 @@ export const jarakBayanganLensa = {
 };
 
 /* ── Fisika: katrol majemuk ──────────────────────────────────────────────── */
+/* Adegan pemakaian katrol di dunia nyata. Selain membedakan soal ini dari soal
+   tuas, keragaman adegannya juga melipatgandakan persediaan variannya. */
+const ADEGAN_KATROL = [
+  { pelaku: "Seorang pekerja bangunan", kerja: "menaikkan peti semen ke lantai dua", benda: "peti" },
+  { pelaku: "Petugas gudang", kerja: "mengangkat drum berisi oli ke rak paling atas", benda: "drum" },
+  { pelaku: "Seorang nelayan", kerja: "menarik jangkar ke atas dermaga", benda: "jangkar" },
+  { pelaku: "Regu penyelamat", kerja: "mengangkat balok beton dari dalam lubang", benda: "balok" },
+  { pelaku: "Seorang montir", kerja: "menurunkan mesin mobil dari dudukannya", benda: "mesin" },
+  { pelaku: "Petugas pelabuhan", kerja: "menaikkan peti kemas kecil ke atas truk", benda: "peti kemas" },
+];
+
 export const gayaKatrol = {
   id: "fis-katrol-majemuk",
   subject: "Fisika",
@@ -360,6 +371,14 @@ export const gayaKatrol = {
   prasyarat: ["Keuntungan mekanis", "Berat benda"],
 
   sample(rng) {
+    /* Soal ini pernah MATI TOTAL: tiga puluh variannya tertolak seluruhnya
+       ketika dijalankan sesudah `fis-tuas`, sebab batang soalnya nyaris
+       kembar — sama-sama "beban seberat X N ... dalam keadaan setimbang ...
+       berapa besar gaya kuasa yang diperlukan". Penyaring kemiripannya benar;
+       yang salah penulisan soalnya. Karena itu soal ini kini berpijak pada
+       ADEGAN NYATA dan menanyakan "gaya tarik pada ujung tali", bukan
+       pengulangan kalimat baku yang sama. */
+    const adegan = rng.pick(ADEGAN_KATROL);
     const taliPenyangga = rng.pick([2, 3, 4, 5, 6]);
     const kuasa = rng.kelipatan(50, 400, 25);
     const beban = kuasa * taliPenyangga;
@@ -369,9 +388,9 @@ export const gayaKatrol = {
 
     return {
       soal:
-        `Perhatikan sistem katrol majemuk berikut. ` +
-        `Sebuah beban seberat $${ribuan(beban)}\\text{ N}$ diangkat dalam keadaan setimbang. ` +
-        `Berdasarkan banyaknya tali penyangga pada gambar, berapa besar gaya kuasa yang diperlukan?`,
+        `${adegan.pelaku} ${adegan.kerja} memakai sistem katrol pada gambar berikut. ` +
+        `Berat ${adegan.benda} itu $${ribuan(beban)}\\text{ N}$. ` +
+        `Berapa gaya tarik yang harus diberikan pada ujung talinya?`,
       gambar: katrol({ taliPenyangga, labelBeban: `w = ${ribuan(beban)} N` }),
       jawaban: { teks: `$${ribuan(kuasa)}\\text{ N}$` },
       distraktor: [

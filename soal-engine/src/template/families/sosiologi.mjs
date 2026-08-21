@@ -49,6 +49,20 @@ const TINDAKAN_SOSIAL = [
 /* ── Jenis kelompok sosial ───────────────────────────────────────────────── */
 const KELOMPOK_SOSIAL = [
   {
+    nama: "kelompok formal",
+    ciri:
+      "punya aturan tertulis, susunan pengurus, dan pembagian tugas yang resmi",
+    contoh:
+      "organisasi siswa di sekolah yang memiliki anggaran dasar dan pengurus terpilih",
+  },
+  {
+    nama: "kelompok informal",
+    ciri:
+      "tumbuh dari kedekatan pribadi tanpa aturan tertulis maupun kepengurusan resmi",
+    contoh:
+      "sekumpulan tetangga yang rutin berolahraga bersama setiap akhir pekan",
+  },
+  {
     nama: "paguyuban (gemeinschaft)",
     ciri: "ikatannya batin, bersifat alamiah, dan cenderung kekal karena tumbuh dari kedekatan pribadi",
     contoh: "kumpulan warga satu kampung halaman yang tetap saling menjenguk meski sudah merantau",
@@ -77,6 +91,13 @@ const KELOMPOK_SOSIAL = [
 
 /* ── Bentuk mobilitas sosial ─────────────────────────────────────────────── */
 const MOBILITAS = [
+  {
+    nama: "mobilitas geografis",
+    ciri:
+      "perpindahan tempat tinggal yang membuka atau menutup peluang naik kedudukan",
+    contoh:
+      "keluarga petani pindah ke kota lalu anaknya memperoleh pekerjaan kantoran",
+  },
   {
     nama: "mobilitas vertikal naik",
     ciri: "perpindahan ke kedudukan sosial yang lebih tinggi daripada kedudukan sebelumnya",
@@ -136,6 +157,20 @@ const LEMBAGA = [
 /* ── Bentuk interaksi sosial ─────────────────────────────────────────────── */
 const INTERAKSI = [
   {
+    nama: "akulturasi",
+    ciri:
+      "dua kebudayaan berbaur namun ciri khas masing-masing masih dapat dikenali",
+    contoh:
+      "bangunan masjid kuno beratap tumpang yang meniru bentuk bangunan Jawa",
+  },
+  {
+    nama: "pertentangan (konflik)",
+    ciri:
+      "perbedaan kepentingan diselesaikan dengan saling menjatuhkan pihak lawan",
+    contoh:
+      "dua kelompok warga saling menyerang karena berebut batas lahan",
+  },
+  {
     nama: "kerja sama (kooperasi)",
     ciri: "beberapa pihak berusaha bersama untuk mencapai tujuan yang sama-sama menguntungkan",
     contoh: "warga bergotong royong memperbaiki jembatan desa yang rusak diterjang banjir",
@@ -164,6 +199,13 @@ const INTERAKSI = [
 
 /* ── Tingkatan norma sosial ──────────────────────────────────────────────── */
 const NORMA = [
+  {
+    nama: "mode (fashion)",
+    ciri:
+      "cara berperilaku yang diikuti banyak orang dalam waktu singkat lalu ditinggalkan",
+    contoh:
+      "gaya potongan rambut tertentu yang ramai ditiru pelajar selama beberapa bulan",
+  },
   {
     nama: "cara (usage)",
     ciri: "daya ikatnya paling lemah, dan pelanggarnya hanya menuai celaan ringan",
@@ -222,6 +264,20 @@ const SOSIALISASI = [
 
 /* ── Bentuk penyimpangan sosial ──────────────────────────────────────────── */
 const PENYIMPANGAN = [
+  {
+    nama: "penyimpangan situasional",
+    ciri:
+      "muncul karena tekanan keadaan tertentu, bukan karena watak pelakunya",
+    contoh:
+      "seseorang mencuri makanan setelah berhari-hari tidak memperoleh penghasilan",
+  },
+  {
+    nama: "penyimpangan sistemik",
+    ciri:
+      "dilakukan secara terpola oleh orang-orang di dalam sebuah organisasi",
+    contoh:
+      "pungutan tidak resmi yang sudah menjadi kebiasaan pada sebuah kantor pelayanan",
+  },
   {
     nama: "penyimpangan primer",
     ciri: "bersifat sementara dan pelakunya masih diterima masyarakat sebagai anggota yang wajar",
@@ -310,6 +366,20 @@ const STRATIFIKASI = [
 /* ── Bentuk konflik dan penyelesaiannya ──────────────────────────────────── */
 const KONFLIK = [
   {
+    nama: "ajudikasi",
+    ciri:
+      "penyelesaian diserahkan kepada pengadilan dan diputus berdasarkan hukum",
+    contoh:
+      "sengketa warisan antarsaudara diputuskan lewat sidang di pengadilan agama",
+  },
+  {
+    nama: "toleransi",
+    ciri:
+      "kedua pihak saling membiarkan perbedaan tanpa perjanjian resmi apa pun",
+    contoh:
+      "dua kelompok pemeluk agama yang berbeda saling menghormati waktu ibadah masing-masing",
+  },
+  {
     nama: "mediasi",
     ciri: "melibatkan pihak ketiga yang membantu berunding tetapi tidak berwenang memutus",
     contoh: "kepala desa mempertemukan dua warga yang bersengketa dan membantu mereka mencari jalan tengah",
@@ -338,6 +408,20 @@ const KONFLIK = [
 
 /* ── Metode pengumpulan data penelitian sosial ───────────────────────────── */
 const METODE = [
+  {
+    nama: "survei",
+    ciri:
+      "mengumpulkan keterangan dari banyak responden untuk ditarik gambaran umumnya",
+    contoh:
+      "meneliti kebiasaan membaca pelajar dengan menyebar daftar pertanyaan ke dua puluh sekolah",
+  },
+  {
+    nama: "observasi partisipatif",
+    ciri:
+      "peneliti ikut serta dalam kegiatan yang diamatinya untuk waktu yang cukup lama",
+    contoh:
+      "peneliti tinggal di kampung nelayan selama tiga bulan sambil ikut melaut",
+  },
   {
     nama: "observasi",
     ciri: "mengumpulkan data dengan mengamati langsung gejala di tempat kejadiannya",

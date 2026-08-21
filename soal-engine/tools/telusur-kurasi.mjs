@@ -55,8 +55,12 @@ function entriUntukOpsi(kelompok, teks) {
   }
   if (terbaik) return terbaik;
 
+  /* `tokoh` ikut dicocokkan. Data kurasi memuat medan itu sejak awal, tetapi
+     penelusur ini belum mengenalinya — sehingga soal yang opsinya berupa NAMA
+     PENGGERAK dilaporkan "tidak ditemukan pada data kurasi" padahal seluruh
+     opsinya berasal dari sana. */
   for (const e of kelompok.data) {
-    for (const medan of ["ciri", "contoh", "peran"]) {
+    for (const medan of ["ciri", "contoh", "peran", "tokoh"]) {
       const nilai = rapikan(e[medan]);
       if (nilai && t.includes(nilai)) return e;
     }
@@ -235,6 +239,25 @@ const JANGKAR = [
   { nama: "Pengunduran diri Presiden Soeharto", tahun: 1998 },
   { nama: "Partai Nasional Indonesia", tahun: 1927 },
   { nama: "Perhimpunan Indonesia", tahun: 1922 },
+
+  /* Jangkar untuk entri yang ditambahkan belakangan. Tahun-tahun ini dipagari
+     di sini justru KARENA baru ditulis: kekeliruan pada data yang lama sudah
+     lama terpakai lebih mudah tertangkap mata, sedangkan entri baru belum
+     pernah dibaca siapa pun. */
+  { nama: "Kongres Pemuda II", tahun: 1928 },
+  { nama: "Tri Koro Dharmo", tahun: 1915 },
+  { nama: "Perjanjian Roem-Royen", tahun: 1949 },
+  { nama: "Serangan Umum 1 Maret", tahun: 1949 },
+  { nama: "Bandung Lautan Api", tahun: 1946 },
+  { nama: "Pertempuran Ambarawa", tahun: 1945 },
+  { nama: "Pembubaran VOC", tahun: 1799 },
+  { nama: "Penyerangan Sultan Agung ke Batavia", tahun: 1628 },
+  { nama: "Perlawanan Sultan Hasanuddin", tahun: 1666 },
+  { nama: "Perang Jagaraga", tahun: 1848 },
+  { nama: "Indonesia keluar dari PBB", tahun: 1965 },
+  { nama: "Pemilihan umum multipartai", tahun: 1999 },
+  { nama: "Sanering", tahun: 1959 },
+  { nama: "Pinjaman Nasional", tahun: 1946 },
 ];
 
 /** Periksa data kurasi terhadap jangkar fakta. */
@@ -255,6 +278,31 @@ export function periksaJangkar() {
       salah.push(`"${j.nama}" tercatat tahun ${e.tahun} pada data, seharusnya ${j.tahun}`);
     }
   }
+  /* Tabrakan nama antar-entri sekelompok ikut diperiksa di sini.
+     Penelusur memetakan opsi ke entri lewat NAMA. Bila uraian sebuah entri
+     kebetulan menyebut nama entri lain di kelompok yang sama, opsinya terbaca
+     sebagai entri yang keliru — dan kunci yang sebenarnya benar dilaporkan
+     tidak tertelusur. Itu benar-benar terjadi: uraian Perjanjian Roem-Royen
+     menyebut "Konferensi Meja Bundar", dan seluruh soal yang memuatnya gagal
+     tanpa ada yang salah pada kuncinya. */
+  for (const k of SEMUA_KELOMPOK) {
+    for (const e of k.data) {
+      for (const medan of ["peran", "ciri", "contoh", "tokoh"]) {
+        const teks = rapikan(e[medan]);
+        if (!teks) continue;
+        for (const lain of k.data) {
+          if (lain === e) continue;
+          const nama = rapikan(lain.nama);
+          if (nama && teks.includes(nama)) {
+            salah.push(
+              `uraian "${e.nama}" (medan ${medan}) menyebut nama entri lain sekelompok: "${lain.nama}"`,
+            );
+          }
+        }
+      }
+    }
+  }
+
   return { diperiksa, salah };
 }
 
