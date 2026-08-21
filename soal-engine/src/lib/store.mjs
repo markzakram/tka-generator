@@ -28,6 +28,22 @@ export class JsonlStore {
     fs.appendFileSync(this.filePath, records.map((r) => JSON.stringify(r)).join("\n") + "\n", "utf8");
   }
 
+  /**
+   * Ganti seluruh isi melalui berkas sementara, lalu pindahkan sekali.
+   * Bank lama tetap utuh bila serialisasi atau penulisan berkas baru gagal.
+   */
+  replaceAll(records) {
+    const temp = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
+    const isi = records.length ? records.map((r) => JSON.stringify(r)).join("\n") + "\n" : "";
+    try {
+      fs.writeFileSync(temp, isi, "utf8");
+      fs.renameSync(temp, this.filePath);
+    } catch (err) {
+      if (fs.existsSync(temp)) fs.rmSync(temp);
+      throw err;
+    }
+  }
+
   /** Baca semua catatan; baris rusak dilewati agar satu baris korup tidak mematikan seluruh berkas. */
   readAll() {
     if (!this.exists) return [];

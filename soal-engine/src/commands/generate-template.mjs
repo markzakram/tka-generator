@@ -42,11 +42,11 @@ export async function generateTemplate({
   const korpus = new Corpus();
   for (const q of src.questions) {
     korpus.add(
-      buildProfile({ id: `asli:${q.id}`, slot: q.id, subject: q.subject, text: q.text, choices: q.choices }),
+      buildProfile({ id: `asli:${q.id}`, slot: q.id, subject: q.subject, text: q.text, choices: q.choices, tables: q.tabel }),
     );
   }
   for (const g of adaSebelumnya) {
-    korpus.add(buildProfile({ id: g.id, slot: g.slot, subject: g.subject, text: g.soal, choices: g.opsi }));
+    korpus.add(buildProfile({ id: g.id, slot: g.slot, subject: g.subject, text: g.soal, choices: g.opsi, tables: g.tabel, konteks: g.konteks }));
   }
 
   const perFamiliPerPaket = Math.max(1, Math.ceil((perPaket ?? famili.length * 3) / famili.length));

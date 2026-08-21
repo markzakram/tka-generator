@@ -8,6 +8,8 @@
     "soal": "./src/cli.mjs"
   },
   "scripts": {
+    "test": "node tools/uji-paket.mjs",
+    "test:full": "node tools/uji-paket.mjs && node tools/uji-famili.mjs 3 && node tools/uji-gambar.mjs 3",
     "solve": "node src/cli.mjs solve",
     "generate": "node src/cli.mjs generate",
     "verify": "node src/cli.mjs verify",

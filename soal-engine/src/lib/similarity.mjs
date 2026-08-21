@@ -121,6 +121,22 @@ export function minhash(shingleSet) {
   return sig;
 }
 
+/**
+ * Ratakan tabel menjadi daftar sel.
+ *
+ * Isinya dipakai HANYA untuk sidik angka, tidak untuk ukuran kemiripan prosa.
+ * Alasannya penting: setiap soal tabel frekuensi memakai label baku yang sama
+ * — "31-40", "41-50", "Frekuensi" — sehingga memasukkannya ke ukuran kemiripan
+ * huruf membuat dua soal statistika mana pun terlihat mirip, sekalipun datanya
+ * sama sekali berbeda. Untuk sidik angka justru sebaliknya: di sanalah seluruh
+ * data soal berada, dan mengabaikannya berarti membandingkan dua soal lewat
+ * bagian yang paling sedikit membedakannya.
+ */
+function selTabel(tables) {
+  if (!Array.isArray(tables)) return [];
+  return tables.flatMap((t) => [...(t?.kepala ?? []), ...(t?.baris ?? []).flat()]).map(String);
+}
+
 /** Bangun profil sekali per soal; dipakai berulang saat pembandingan. */
 export function buildProfile(item) {
   const text = [item.text ?? "", ...(item.choices ?? [])].join("\n");
@@ -137,7 +153,11 @@ export function buildProfile(item) {
     bi: ngrams(tokens, 2),
     shingles,
     signature: minhash(shingles),
-    numeric: numericFingerprint(text),
+    numeric: numericFingerprint([text, ...selTabel(item.tables)].join("\n")),
+    /* Konteks ikut disimpan supaya keunikan dapat dijaga LINTAS pemanggilan.
+       Famili berbasis kurasi tidak punya angka yang bisa dijadikan sidik, dan
+       tanpa ini konsep yang sama akan muncul lagi pada paket berikutnya. */
+    konteks: item.konteks ?? null,
     entities: entitySet([item.text ?? "", ...(item.choices ?? [])].join("\n")),
     choiceSet: new Set((item.choices ?? []).map((c) => normalizeText(c)).filter(Boolean)),
   };
@@ -242,11 +262,27 @@ export class Corpus {
    */
   score(
     item,
-    { thresholds = DEFAULT_THRESHOLDS, extraCandidates = [], slotSebagaiPembanding = true } = {},
+    {
+      thresholds = DEFAULT_THRESHOLDS,
+      extraCandidates = [],
+      slotSebagaiPembanding = true,
+      slotSerumpun = [],
+    } = {},
   ) {
     const p = item.tokens ? item : buildProfile(item);
     const pool = new Map();
     for (const c of this.candidates(p)) pool.set(c.id, c);
+
+    /* Slot serumpun: famili yang MEMANG berbagi stimulus dengan famili ini.
+       Pada soal membaca, satu bacaan melayani beberapa pertanyaan — itu cara
+       kerja tes membaca, bukan penjiplakan. Kemiripan teks antarsesamanya
+       tinggi karena bacaannya sama, sehingga membandingkannya akan menolak
+       hampir semua soal. Keunikannya dijaga lewat konteks di mesin aturan.
+       Perbandingan terhadap bank soal asli tetap berjalan. */
+    if (slotSerumpun.length) {
+      const rumpun = new Set(slotSerumpun);
+      for (const q of this.profiles) if (rumpun.has(q.slot)) pool.delete(q.id);
+    }
 
     if (p.slot != null) {
       if (slotSebagaiPembanding) {

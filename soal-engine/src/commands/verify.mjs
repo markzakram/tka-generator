@@ -4,6 +4,7 @@ import { loadSource } from "../lib/source.mjs";
 import { JsonlStore, writeText } from "../lib/store.mjs";
 import { crossCheck } from "../lib/similarity.mjs";
 import { validateItem, validatePackage } from "../lib/validator.mjs";
+import { FAMILI } from "../template/engine.mjs";
 import { GENERATED_PATH } from "./generate.mjs";
 
 /**
@@ -39,6 +40,7 @@ export async function verify({ write = true } = {}) {
       subject: q.subject,
       text: q.text,
       choices: q.choices,
+      tables: q.tabel,
     })),
     ...generated.map((g) => ({
       id: g.id,
@@ -46,6 +48,8 @@ export async function verify({ write = true } = {}) {
       subject: g.subject,
       text: g.soal,
       choices: g.opsi,
+      tables: g.tabel,
+      konteks: g.konteks,
     })),
   ];
 
@@ -57,15 +61,34 @@ export async function verify({ write = true } = {}) {
   // satu famili aturan memang disengaja karena kerangka kalimatnya seragam.
   // Yang benar-benar perlu ditangani hanya dua kelompok terakhir.
   const asli = (id) => String(id).startsWith("asli:");
-  const tpl = (id) => String(id).startsWith("tpl:");
-  const familiDari = (id) => String(id).split(":").slice(2, -1).join(":");
+  /* Famili dibaca dari `slot`, bukan ditebak dari susunan id. Perintah `paket`
+     memberi id berawalan "pkt:" sedangkan `generate --mesin template` memakai
+     "tpl:" — penggolong yang mengandalkan awalan id akan salah menghitung
+     seluruh varian satu famili sebagai duplikat yang perlu ditangani. */
+  const slotDari = new Map(items.map((it) => [it.id, it.slot]));
+
+  /* Famili yang berbagi bank stimulus juga dihitung serumpun. Seluruh famili
+     Bahasa Indonesia menarik bacaan dari bank yang sama, sehingga dua soal
+     tentang bacaan sejenis wajar bermiripan tinggi — itu cara kerja tes
+     membaca, bukan penjiplakan. Tanpa aturan ini, tiap paket akan melaporkan
+     belasan "duplikat" yang sebenarnya soal-soal sah. */
+  const rumpunDari = new Map(FAMILI.map((f) => [f.id, f.kelompokStimulus ?? null]));
+  const rumpun = (id) => rumpunDari.get(slotDari.get(id)) ?? null;
+  const seFamili = (a, b) => {
+    if (asli(a) || asli(b)) return false;
+    const sa = slotDari.get(a);
+    const sb = slotDari.get(b);
+    if (sa && sa === sb) return true;
+    const ra = rumpun(a);
+    return Boolean(ra) && ra === rumpun(b);
+  };
 
   const kelompok = { bawaan: [], variantFamili: [], jiplakSumber: [], perluDitangani: [] };
   for (const f of dup.findings) {
     const a = f.id;
     const b = f.duplikatDengan;
     if (asli(a) && asli(b)) kelompok.bawaan.push(f);
-    else if (tpl(a) && tpl(b) && familiDari(a) === familiDari(b)) kelompok.variantFamili.push(f);
+    else if (seFamili(a, b)) kelompok.variantFamili.push(f);
     else if (asli(a) !== asli(b)) kelompok.jiplakSumber.push(f);
     else kelompok.perluDitangani.push(f);
   }

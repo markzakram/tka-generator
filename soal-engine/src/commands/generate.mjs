@@ -28,11 +28,11 @@ function chunk(arr, n) {
 function buildCorpus(sourceQuestions, generated) {
   const corpus = new Corpus();
   for (const q of sourceQuestions) {
-    corpus.add(buildProfile({ id: `asli:${q.id}`, slot: q.id, subject: q.subject, text: q.text, choices: q.choices }));
+    corpus.add(buildProfile({ id: `asli:${q.id}`, slot: q.id, subject: q.subject, text: q.text, choices: q.choices, tables: q.tabel }));
   }
   for (const g of generated) {
     corpus.add(
-      buildProfile({ id: g.id, slot: g.slot, subject: g.subject, text: g.soal, choices: g.opsi }),
+      buildProfile({ id: g.id, slot: g.slot, subject: g.subject, text: g.soal, choices: g.opsi, tables: g.tabel, konteks: g.konteks }),
     );
   }
   return corpus;

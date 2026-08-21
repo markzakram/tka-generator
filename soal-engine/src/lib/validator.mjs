@@ -10,6 +10,7 @@
  */
 
 import { LETTERS, TYPES } from "./source.mjs";
+import { periksaGambar } from "../gambar/periksa.mjs";
 
 const KATA_MEREMEHKAN = [
   "sudah jelas",
@@ -179,9 +180,26 @@ function validatePedagogy(item, add) {
   if (words(teks).length < 8) {
     add("warning", "pedagogis", "Teks soal sangat pendek; periksa apakah stimulusnya terpotong.");
   }
+  // Soal yang menyebut "tabel berikut" atau "gambar di atas" hanya sah bila
+  // rujukannya benar-benar ada: tabel terstruktur, gambar terlampir, atau
+  // tabel yang ditulis langsung di dalam teks.
   if (/\b(gambar|grafik|tabel|diagram|peta) (di ?)?(atas|berikut|tersebut|samping)\b/i.test(teks)) {
+    const punyaTabelTerstruktur = Array.isArray(item.tabel) && item.tabel.length > 0;
     const punyaTabelTeks = /\|/.test(teks) || /\n\s*-\s/.test(teks);
-    if (!punyaTabelTeks && !(item.media?.length)) {
+    /* Sebagian soal menyebut "peta tersebut" padahal seluruh datanya — skala,
+       jarak, beda kontur — sudah tertulis sebagai angka di dalam teks, sehingga
+       tidak ada gambar yang perlu dilampirkan. Famili yang begitu menyatakannya
+       secara terbuka lewat `stimulusMandiri`, bukan dengan memilih kata lain
+       agar lolos pemeriksaan. Dengan begitu klaimnya tetap bisa ditinjau. */
+    // Diagram vektor buatan mesin juga sah sebagai rujukan gambar.
+    const punyaDiagram = Boolean(item.gambar?.unsur?.length);
+    if (
+      !item.stimulusMandiri &&
+      !punyaDiagram &&
+      !punyaTabelTerstruktur &&
+      !punyaTabelTeks &&
+      !item.media?.length
+    ) {
       add(
         "error",
         "pedagogis",
@@ -204,6 +222,9 @@ function validatePembahasan(item, add) {
     add("error", "pembahasan", "Bagian 'langkah' kosong; pembahasan tanpa langkah tidak mengajarkan cara berpikir.");
   }
   if (!String(kesimpulan || "").trim()) add("error", "pembahasan", "Bagian 'kesimpulan' kosong.");
+  if ((item.sumber === "template" || String(item.id ?? "").startsWith("tpl:")) && !p.gambar?.unsur?.length) {
+    add("error", "gambar", "Soal dari mesin aturan belum memiliki visual pembahasan otomatis.");
+  }
 
   const full = [konsep, ...(langkah ?? []), kesimpulan, ...(distraktor ?? []).map((d) => d?.alasan)]
     .filter(Boolean)
@@ -260,7 +281,76 @@ function validatePembahasan(item, add) {
   }
 }
 
+/** Periksa gambar soal dan gambar pembahasan dengan aturan geometri yang sama. */
+function validateGambar(item, add) {
+  const daftar = [
+    ["gambar soal", item.gambar],
+    ["gambar pembahasan", item.pembahasan?.gambar ?? item.gambarPembahasan],
+  ];
+  for (const [nama, spek] of daftar) {
+    if (!spek) continue;
+    if (!Number.isFinite(spek.lebar) || !Number.isFinite(spek.tinggi) || !Array.isArray(spek.unsur)) {
+      add("error", "gambar", `${nama} tidak memakai spesifikasi vektor yang sah.`);
+      continue;
+    }
+    for (const temuan of periksaGambar(spek, { nama })) {
+      add(temuan.berat === "galat" ? "error" : "warning", "gambar", temuan.pesan);
+    }
+  }
+}
+
 /** Validasi satu soal (asli maupun hasil generate). */
+/**
+ * Periksa bentuk tulisan yang akan BENAR-BENAR TERCETAK.
+ *
+ * Ditambahkan setelah satu naskah tercetak berbunyi "kadar SO_2Cl_2" dan
+ * "16 × 10^-³". Sumbernya sudah benar — famili menulisnya sebagai LaTeX yang
+ * sah — tetapi rusak di tahap terakhir, ketika aksara indeks diganti bentuk
+ * teksnya. Cacat semacam itu tidak terlihat pada data, hanya pada kertas,
+ * sehingga harus diperiksa pada hasil akhirnya.
+ *
+ * Tiga hal yang dijaga:
+ *  - notasi setengah jadi: "H_2O" atau "10^-3" yang lolos ke naskah
+ *  - aksara yang tak punya padanan cetak, muncul sebagai tanda tanya
+ *  - bilangan berekor pecahan biner, seperti "0,6000000000000001"
+ */
+function validateCetak(item, add) {
+  const potong = [
+    ["batang soal", item.soal],
+    ...(item.opsi ?? []).map((o, i) => [`opsi ${LETTERS[i] ?? i + 1}`, o]),
+    ["konsep pembahasan", item.pembahasan?.konsep],
+    ...(item.pembahasan?.langkah ?? []).map((l, i) => [`langkah pembahasan ${i + 1}`, l]),
+    ["kesimpulan pembahasan", item.pembahasan?.kesimpulan],
+    ...(item.gambar?.unsur ?? [])
+      .filter((u) => u.jenis === "teks")
+      .map((u) => [`label gambar "${u.isi}"`, String(u.isi)]),
+    ...(item.pembahasan?.gambar?.unsur ?? [])
+      .filter((u) => u.jenis === "teks")
+      .map((u) => [`label gambar pembahasan "${u.isi}"`, String(u.isi)]),
+  ];
+
+  for (const [dari, teks] of potong) {
+    const s = String(teks ?? "");
+
+    /* Notasi setengah jadi hanya dinilai di LUAR bagian LaTeX — di dalam
+       $...$, "10^{-3}" dan "U_n" memang bentuk yang benar.
+       Rumus sebaris DAN rumus semati $$...$$ sama-sama dikeluarkan; menyaring
+       yang sebaris saja akan menyisakan isi rumus semati dalam keadaan
+       telanjang, lalu melaporkan famili integral dan limit sebagai rusak
+       padahal keduanya sudah benar. */
+    const luarLatex = s.replace(/\$\$[\s\S]*?\$\$/g, " ").replace(/\$[^$]*\$/g, " ");
+    if (/[A-Za-z0-9]_\d|\^-?\d/.test(luarLatex)) {
+      add("error", "notasi", `${dari} memuat notasi setengah jadi yang akan tercetak apa adanya`);
+    }
+    if (/\d,\d{6,}/.test(s)) {
+      add("error", "angka", `${dari} memuat bilangan berekor pecahan biner, bukan angka yang dimaksud`);
+    }
+    if (s.includes("�")) {
+      add("error", "aksara", `${dari} memuat aksara rusak`);
+    }
+  }
+}
+
 export function validateItem(item) {
   const findings = [];
   const add = (level, kategori, pesan) => findings.push({ level, kategori, pesan });
@@ -268,6 +358,8 @@ export function validateItem(item) {
   validateStructure(item, add);
   validatePedagogy(item, add);
   validatePembahasan(item, add);
+  validateGambar(item, add);
+  validateCetak(item, add);
 
   return {
     id: item.id,

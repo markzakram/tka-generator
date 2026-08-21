@@ -39,10 +39,14 @@ PERINTAH
   status                 Tampilkan ringkasan data sumber dan kemajuan pekerjaan
   solve                  Buat kunci jawaban + pembahasan + kisi-kisi untuk soal asli
   generate               Susun paket soal baru berdasarkan kisi-kisi hasil solve
+  paket                  Susun paket utuh 300 soal / 11 mapel sesuai tryout asli
   famili                 Daftar famili aturan yang bisa dipakai tanpa API
   import                 Masukkan hasil dari jalur manual (folder data/manual/inbox)
   verify                 Periksa duplikasi menyeluruh, validasi butir, dan mutu paket
   export                 Tulis berkas siap pakai (csv, json, html, xlsx)
+  pdf                    Tulis naskah soal & kunci sebagai PDF (gambar + tabel)
+  galeri                 Tampilkan seluruh diagram yang tersedia (html + pdf)
+  studio                 Studio lokal: atur paket, lihat hasil, unduh PDF
   review                 Jalankan peninjau web lokal untuk membandingkan pembahasan
   snapshot               Bekukan peninjau jadi situs statis siap deploy (Vercel)
   biaya                  Perkirakan biaya sebelum menjalankan pekerjaan penuh
@@ -53,6 +57,10 @@ OPSI UMUM
                          "llm" (bawaan) memakai model bahasa.
   --per-paket <n>        (mesin template) Jumlah soal per paket
   --seed <teks>          (mesin template) Seed agar hasilnya dapat diulang persis
+  --cetak-biru           (paket) Tampilkan susunan dan cakupan saja, tanpa membuat
+  --pisah <cara>         (pdf) Cara memisah berkas: gabung, paket, sesi, mapel,
+                         paket-mapel, atau tipe. Bawaannya "paket".
+  --mapel <nama>         (pdf) Batasi pada satu mata pelajaran saja
   --manual               Hasilkan berkas prompt untuk ditempel ke Claude.ai
                          (dipakai otomatis bila ANTHROPIC_API_KEY belum diisi)
   --subject <teks>       Batasi ke mata pelajaran tertentu, mis. --subject Fisika
@@ -74,6 +82,8 @@ CONTOH
   node src/cli.mjs solve --manual
   node src/cli.mjs import
   node src/cli.mjs generate --packages 2 --slots 25
+  node src/cli.mjs paket --cetak-biru
+  node src/cli.mjs paket --paket 1 --force
   node src/cli.mjs verify
   node src/cli.mjs export
   node src/cli.mjs review
@@ -216,6 +226,17 @@ async function main() {
         break;
       }
 
+      case "paket": {
+        const { buatPaket } = await import("./commands/paket.mjs");
+        await buatPaket({
+          paket: num(flags.paket, 1),
+          seed: typeof flags.seed === "string" ? flags.seed : undefined,
+          force: Boolean(flags.force),
+          hanyaCetakBiru: Boolean(flags["cetak-biru"]),
+        });
+        break;
+      }
+
       case "import": {
         const { importInbox } = await import("./commands/import.mjs");
         await importInbox({ force: Boolean(flags.force), keep: Boolean(flags.keep) });
@@ -231,6 +252,30 @@ async function main() {
       case "export": {
         const { exportAll } = await import("./commands/export.mjs");
         await exportAll({ format: typeof flags.format === "string" ? flags.format : "all" });
+        break;
+      }
+
+      case "pdf": {
+        const { exportPdf } = await import("./commands/pdf.mjs");
+        await exportPdf({
+          paket: num(flags.paket),
+          asli: Boolean(flags.asli),
+          tanpaKunci: Boolean(flags["tanpa-kunci"]),
+          pisah: typeof flags.pisah === "string" ? flags.pisah : "paket",
+          mapel: typeof flags.mapel === "string" ? flags.mapel : null,
+        });
+        break;
+      }
+
+      case "galeri": {
+        const { galeri } = await import("./commands/galeri.mjs");
+        await galeri({ format: typeof flags.format === "string" ? flags.format : "keduanya" });
+        break;
+      }
+
+      case "studio": {
+        const { studio } = await import("./commands/studio.mjs");
+        await studio({ port: num(flags.port, 5174) });
         break;
       }
 

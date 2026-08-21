@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { config } from "../config.mjs";
+import { ekstrakTabel, htmlKeTeks, bersihkanCss } from "./html.mjs";
 
 export const TYPES = {
   MC: "MULTIPLE_CHOICE",
@@ -77,7 +78,14 @@ function extractAttribution(text) {
 function normalizeQuestion(q, index) {
   const meta = parseMeta(q.metaJson);
   const media = splitMedia(q.mediaUrls);
-  const cleanText = stripBoilerplate(q.questionText);
+
+  // Teks diambil dari questionHtml, bukan questionText.
+  // Alasannya: questionText membawa blok CSS tabel sebagai teks biasa dan
+  // meratakan isi tabel jadi satu baris tak terbaca. Dari HTML-nya, tabel bisa
+  // diambil sebagai struktur tersendiri dan teksnya tinggal bersih.
+  const tabel = ekstrakTabel(q.questionHtml);
+  const dariHtml = q.questionHtml ? htmlKeTeks(q.questionHtml) : "";
+  const cleanText = stripBoilerplate(dariHtml || bersihkanCss(q.questionText));
   const { stimulus, perintah } = splitStimulus(cleanText);
   const choices = (q.choices || []).map((c) => String(c).trim()).filter(Boolean);
 
@@ -96,6 +104,8 @@ function normalizeQuestion(q, index) {
     perintah,
     attribution: extractAttribution(cleanText),
     choices,
+    /** Tabel yang menyertai soal; datanya diperlukan untuk menjawab. */
+    tabel,
     /** Untuk SUB_QUESTIONS: label opsi biner (mis. ["Benar","Salah"]). */
     optionLabels: meta.options,
     media,

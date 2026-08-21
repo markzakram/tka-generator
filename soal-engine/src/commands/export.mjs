@@ -4,6 +4,7 @@ import { config, ensureDirs } from "../config.mjs";
 import { LETTERS, TYPES } from "../lib/source.mjs";
 import { JsonlStore, writeText } from "../lib/store.mjs";
 import { keyToIndices } from "../lib/validator.mjs";
+import { gambarKeSvg } from "../lib/svg.mjs";
 import { GENERATED_PATH } from "./generate.mjs";
 
 /** Ubah pembahasan terstruktur menjadi teks yang enak dibaca guru maupun siswa. */
@@ -69,6 +70,15 @@ function rowFor(item, { asli = false } = {}) {
     .filter(Boolean)
     .join(" | ");
   row["Media URL"] = (item.media ?? []).join("\n");
+  row["Diagram Soal (JSON)"] = item.gambar ? JSON.stringify(item.gambar) : "";
+  row["Media Pembahasan URL"] = (
+    item.pembahasan?.media?.length ? item.pembahasan.media : item.mediaPembahasan ?? []
+  ).join("\n");
+  row["Diagram Pembahasan (JSON)"] = item.pembahasan?.gambar
+    ? JSON.stringify(item.pembahasan.gambar)
+    : item.gambarPembahasan
+      ? JSON.stringify(item.gambarPembahasan)
+      : "";
   row["ID"] = item.id;
   return row;
 }
@@ -96,15 +106,27 @@ const HEADERS = [
   "Keyakinan Kunci",
   "Catatan Peninjauan",
   "Media URL",
+  "Diagram Soal (JSON)",
+  "Media Pembahasan URL",
+  "Diagram Pembahasan (JSON)",
   "ID",
 ];
 
 function esc(s) {
-  return String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  return String(s ?? "").replace(
+    /[&<>\"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+  );
+}
+
+function mediaHtml(daftar, kelas) {
+  return (daftar ?? [])
+    .map((url) => `<img class="media-image ${kelas}" src="${esc(url)}" alt="Gambar ${kelas}" loading="lazy">`)
+    .join("");
 }
 
 /** HTML siap cetak — dipakai guru yang ingin membaca/mengoreksi tanpa membuka Excel. */
-function toHtml(title, items, { asli = false } = {}) {
+export function toHtml(title, items, { asli = false } = {}) {
   const blocks = items
     .map((item, i) => {
       const teks = asli ? item.text : item.soal;
@@ -126,6 +148,8 @@ function toHtml(title, items, { asli = false } = {}) {
       return `<article>
   <h3>Soal ${i + 1}<span class="meta">${esc(item.subject)} · ${esc(item.type)}${item.paket ? ` · paket ${item.paket}` : ""}</span></h3>
   <div class="soal">${esc(teks).replace(/\n/g, "<br>")}</div>
+  ${gambarKeSvg(item.gambar)}
+  ${mediaHtml(item.media, "soal")}
   ${isSub ? `<p class="labels">Label penilaian: ${esc(labels.join(" / "))}</p>` : ""}
   <ol class="opsi ${isSub ? "sub" : ""}">${opsiHtml}</ol>
   <div class="kunci"><strong>Kunci:</strong> ${esc(kunciToText(item))}</div>
@@ -134,6 +158,8 @@ function toHtml(title, items, { asli = false } = {}) {
     ${p.konsep ? `<p><em>Konsep:</em> ${esc(p.konsep)}</p>` : ""}
     ${p.langkah?.length ? `<ol class="langkah">${p.langkah.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>` : ""}
     ${p.kesimpulan ? `<p><em>Kesimpulan:</em> ${esc(p.kesimpulan)}</p>` : ""}
+    ${gambarKeSvg(p.gambar ?? item.gambarPembahasan)}
+    ${mediaHtml(p.media?.length ? p.media : item.mediaPembahasan, "pembahasan")}
     ${
       p.distraktor?.length
         ? `<ul class="distraktor">${p.distraktor.map((d) => `<li><b>${esc(d.opsi)}</b> — ${esc(d.alasan)}</li>`).join("")}</ul>`
@@ -156,6 +182,8 @@ function toHtml(title, items, { asli = false } = {}) {
  h3{margin:0 0 .75rem;font-size:1.05rem;color:var(--navy);display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
  .meta{font:400 .78rem/1 system-ui,sans-serif;color:var(--muted)}
  .soal{margin-bottom:.85rem}
+  svg.diagram{display:block;width:100%;max-width:620px;height:auto;margin:.8rem auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}
+  .media-image{display:block;max-width:100%;max-height:420px;object-fit:contain;margin:.8rem auto;border-radius:6px}
  .labels{font:400 .85rem/1.4 system-ui,sans-serif;color:var(--muted);margin:.25rem 0}
  ol.opsi{margin:.5rem 0;padding-left:1.25rem;list-style:none}
  ol.opsi li{margin:.3rem 0;padding:.15rem .4rem;border-radius:4px}

@@ -1,4 +1,5 @@
 import { ribuan, rupiah, desimal, NAMA, KOTA } from "../format.mjs";
+import { diagramHidrolik, diagramGerak } from "../../lib/gambar.mjs";
 
 /**
  * Famili aturan Fisika.
@@ -23,8 +24,8 @@ export const glbbPengereman = {
   prasyarat: ["Persamaan GLBB", "Membedakan percepatan dan perlambatan"],
 
   sample(rng) {
-    const v0 = rng.pick([10, 12, 15, 18, 20, 24, 25, 30]);
-    const a = rng.pick([2, 2.5, 3, 4, 5]);
+    const v0 = rng.pick([10, 12, 14, 15, 16, 18, 20, 21, 24, 25, 27, 28, 30, 32, 36, 40, 45]);
+    const a = rng.pick([1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7.5, 8]);
     const jarak = v0 ** 2 / (2 * a);
     if (!Number.isInteger(jarak * 10)) return null;
     const waktu = v0 / a;
@@ -53,6 +54,15 @@ export const glbbPengereman = {
         `sehingga ${kendaraan[0]} itu mengalami perlambatan tetap sebesar $${desimal(a)}\\text{ m/s}^2$ ` +
         `hingga akhirnya berhenti. Jarak yang masih ditempuh ${kendaraan[0]} sejak mulai direm sampai ` +
         `berhenti adalah ....`,
+      /* Jaraknya sengaja TIDAK ditulis pada gambar — itulah yang ditanyakan.
+         Gambar hanya menyajikan kembali besaran yang sudah diketahui, supaya
+         membantu siswa membayangkan keadaannya tanpa membocorkan jawabannya. */
+      gambar: diagramGerak({
+        v0: `${v0} m/s`,
+        a: `${desimal(a)} m/s²`,
+        jarak: "?",
+        satuanJarak: "m",
+      }),
       jawaban: { teks: `$${desimal(jarak)}\\text{ m}$` },
       distraktor: [
         {
@@ -103,10 +113,12 @@ export const hidrolik = {
   prasyarat: ["Hukum Pascal", "Luas lingkaran", "Berat sebagai massa dikali percepatan gravitasi"],
 
   sample(rng) {
-    const d1 = rng.pick([4, 5, 6, 8]);
-    const kali = rng.pick([2, 3, 4, 5]);
+    const d1 = rng.pick([3, 4, 5, 6, 8, 10, 12]);
+    const kali = rng.pick([2, 3, 4, 5, 6]);
     const d2 = d1 * kali;
-    const massa = rng.pick([200, 300, 400, 500, 600, 800, 1000]);
+    const massa = rng.pick([
+      180, 200, 240, 250, 300, 320, 360, 400, 450, 500, 540, 600, 720, 800, 900, 1000, 1200, 1500,
+    ]);
     const g = 10;
 
     const beban = massa * g;
@@ -128,6 +140,15 @@ export const hidrolik = {
         `${nama} hendak mengangkat mobil bermassa $${ribuan(massa)}\\text{ kg}$ yang diletakkan di atas ` +
         `penampang besar. Jika percepatan gravitasi $g = ${g}\\text{ m/s}^2$, gaya minimum yang harus ` +
         `diberikan ${nama} pada penampang kecil adalah ....`,
+      /* Diagramnya digambar dengan perbandingan lebar penampang yang mengikuti
+         perbandingan diameter sungguhan, sehingga siswa yang mengukur gambarnya
+         mendapati hal yang sama dengan yang tertulis di soal. */
+      gambar: diagramHidrolik({
+        d1,
+        d2,
+        labelKecil: "gaya F",
+        labelBesar: `beban ${ribuan(massa)} kg`,
+      }),
       jawaban: { teks: `$${ribuan(benar)}\\text{ N}$` },
       distraktor: [
         {
@@ -185,11 +206,15 @@ export const dayaListrik = {
       ["kipas angin", 75],
       ["televisi", 120],
       ["mesin cuci", 350],
+      ["penanak nasi", 450],
+      ["pemanas air", 500],
+      ["oven listrik", 600],
+      ["penyedot debu", 800],
     ]);
-    const daya = alat[1] * rng.pick([1, 2]);
-    const jam = rng.pick([2, 3, 4, 5, 6]);
-    const hari = 30;
-    const tarif = rng.pick([1352, 1444, 1699]);
+    const daya = alat[1] * rng.pick([1, 2, 3]);
+    const jam = rng.pick([2, 3, 4, 5, 6, 8]);
+    const hari = rng.pick([28, 30, 31]);
+    const tarif = rng.pick([1352, 1444, 1699, 1035, 1600]);
 
     const kwh = (daya * jam * hari) / 1000;
     // Biaya harus jatuh tepat di rupiah bulat. Kalau dibulatkan, jawaban yang

@@ -1,4 +1,5 @@
 import http from "node:http";
+import { dengarkan } from "../lib/serve.mjs";
 import path from "node:path";
 import fs from "node:fs";
 import { config, ensureDirs } from "../config.mjs";
@@ -93,10 +94,11 @@ export async function serve({ port = 5173, pembahasanTim = null } = {}) {
     res.end("Tidak ditemukan");
   });
 
-  await new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(port, "127.0.0.1", resolve);
-  });
+  const alamat = await dengarkan(server, { port });
+  if (alamat.bergeser) {
+    console.log(`\nPort ${alamat.asal} sedang dipakai proses lain, jadi memakai ${alamat.port}.`);
+  }
+  port = alamat.port;
 
   console.log(`\nPeninjau berjalan di  http://localhost:${port}\n`);
   console.log("  Tab Bandingkan : adu pembahasan tim dengan pembahasan AI, beri skor.");
